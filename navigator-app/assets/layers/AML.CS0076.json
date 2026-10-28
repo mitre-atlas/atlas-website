@@ -1,0 +1,123 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0076"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.10"
+        }
+    ],
+    "name": "China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies",
+    "description": "NSA, CISA, and FBI attributed industrial-scale distillation campaigns to six China-based AI companies. Since at least late 2024, these companies collected outputs from U.S. AI models over millions of exchanges, and used the responses to train or improve their own models. The companies targeted specific capabilities, such as reasoning, coding, and agentic functionality, from different models to improve their own models and reduce development costs.\n\nThe companies obtained access through fraudulent accounts, bulk purchases of premium subscriptions, and gray-market AI service proxies known as \"transfer stations.\" Centralized routing infrastructure distributed requests across provider APIs, cloud services, third-party aggregators, relays, and account pools. This infrastructure enabled operators to bypass geographic restrictions, manage quotas and costs, and switch access pathways when blocked. Distributing requests across providers and pathways also helped obscure the coordinated activity and evade detection.\n\nThe agencies reported prompts designed to elicit hidden chain-of-thought reasoning, including DeepSeek requests to reconstruct the reasoning behind completed responses. Operators also automatically removed organizational identifiers from requests to hinder attribution, collected model responses into training datasets, and used automated quality-assurance pipelines to detect degraded outputs and distinguish defensive countermeasures from ordinary service problems.\n\nThe advisory provides additional actor-specific reporting on the capabilities and models targeted:\n\n| Actor | Reported activity period | Collection and distillation details |\n| --- | --- | --- |\n| [DeepSeek](/entities/AML.E0024) | Since at least late 2024 | The agencies reported targeting Claude, GPT, Gemini, and Grok variants to support R1 and V3 development. Targeted functionality included reasoning, legal specialization, API rule-driven tasks, question answering, writing, supervised fine-tuning optimization, and agentic capabilities. |\n| [Moonshot AI](/entities/AML.E0025) | Since at least mid-2025 | The agencies reported cross-provider collection targeting supervised fine-tuning, reinforcement learning, software engineering, and mathematics. The advisory specifically states that Claude Fable 5 data supported Kimi-K3 and GPT-4o data supported Kimi-K2. |\n| [MiniMax](/entities/AML.E0026) | Late 2025 | The agencies reported using Claude and Gemini services to improve M2's reasoning, reinforcement learning, supervised fine-tuning, and software engineering capabilities. They also identified using GPT-5's code review, agentic functionality, and dataset refinement among the targeted capabilities. |\n| [Alibaba](/entities/AML.E0040) | Late 2025 | The agencies reported distillation from Claude and GPT variants to improve Alibaba's models, including the Qwen family. Targets included software engineering, customer-service dialogue, image or virtual-character creation, evaluation and training datasets, and agentic workflows. |\n| [StepFun](/entities/AML.E0041) | Late 2025 to early 2026 | The agencies reported collecting outputs from Claude and GPT variants to improve Step 4's coding and agentic functions. |\n| [Z.AI](/entities/AML.E0042) | By mid-2026 | The agencies reported distillation of chain-of-thought reasoning capabilities from GPT-5.5 and Claude Opus 4.8 involving billions of tokens. |",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0021",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008.005",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0140",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0141",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0063",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0065",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0051.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0051",
+            "showSubtechniques": true,
+            "tactic": "execution"
+        },
+        {
+            "techniqueID": "AML.T0054",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0024",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0135",
+            "showSubtechniques": false,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0042",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0048.004",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0048",
+            "showSubtechniques": true,
+            "tactic": "impact"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

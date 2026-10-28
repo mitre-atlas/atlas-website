@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.09"
+            "value": "2026.10"
         }
     ],
     "name": "ProofPoint Evasion",
@@ -24,9 +24,9 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0047",
+            "techniqueID": "AML.T0135",
             "showSubtechniques": false,
-            "tactic": "ai-model-access",
+            "tactic": "collection",
             "color": "#C8E6C9"
         },
         {

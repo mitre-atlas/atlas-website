@@ -1,0 +1,96 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0075"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.10"
+        }
+    ],
+    "name": "Model Distillation Campaigns Targeting Google AI Services",
+    "description": "Google Threat Intelligence Group and Google DeepMind reported recurring distillation campaigns targeting Google AI services. Adversaries sought model outputs to reproduce capabilities, including reasoning, visual and audio understanding, image generation, and video generation.\n\nThe unknown actors utilized proxy infrastructure to orchestrate requests, distributing queries across thousands of compromised and fraudulent accounts spanning different product channels. Google reported that this fragmented activity obscured the attackers' origin and helped bypass security controls.[[google-sep]] The actors queried Google's services to elicit responses and collected the outputs. Model outputs are subsequently used by the actors to train or fine-tune their own models.\n\nIn February 2026, Google reported a campaign involving over 100,000 prompts that attempted to obtain Gemini's full reasoning traces rather than the summaries normally delivered to users.[[google-feb]] By September 2026, Google reported regularly observing coordinated distillation campaigns, some exceeding 100 million prompts. These campaigns targeted reasoning as well as multimodal capabilities, including visual and audio understanding, image generation, and video generation.[[google-sep]]\n\nGoogle reported recognizing the reasoning-focused attack in real time and reducing its risk while protecting internal reasoning traces. For the broader campaigns, Google reported measures to reduce their utility and block responsible accounts, as well as techniques to identify Gemini-distilled models and trace their provenance.[[google-feb]][[google-sep]]",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0139",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0021",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008.005",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0140",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0065",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0024",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0135",
+            "showSubtechniques": false,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0048.004",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0048",
+            "showSubtechniques": true,
+            "tactic": "impact"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.09"
+            "value": "2026.10"
         }
     ],
     "name": "Attack on Machine Translation Services",
@@ -42,9 +42,9 @@
             "tactic": "resource-development"
         },
         {
-            "techniqueID": "AML.T0040",
+            "techniqueID": "AML.T0135",
             "showSubtechniques": false,
-            "tactic": "ai-model-access",
+            "tactic": "collection",
             "color": "#C8E6C9"
         },
         {

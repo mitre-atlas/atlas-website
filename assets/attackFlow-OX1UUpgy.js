@@ -1,0 +1,1 @@
+import{n as e}from"./env-BcOObDSp.js";var t=`https://center-for-threat-informed-defense.github.io/attack-flow/ui/`;function n(n,r=e){let i=`attack-flow-${n}.json`,a=`${r.replace(/\/+$/,``)}/releases/latest/download/${encodeURIComponent(i)}`,o=new URL(t);return o.searchParams.set(`src`,a),{filename:i,downloadUrl:a,viewerUrl:o.href}}export{n,t};

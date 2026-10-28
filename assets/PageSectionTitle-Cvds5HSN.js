@@ -1,0 +1,1 @@
+import{H as e,S as t,Ut as n,m as r}from"./runtime-core.esm-bundler-GjnSkHhT.js";import{t as i}from"./vue.Cn5tnr29-v7lpQXQd.js";var a={class:`text-h4 text-sm-h3 my-5`},o=t({__name:`PageSectionTitle`,props:{pageTitle:{type:String,required:!0}},setup(t){return i({title:t.pageTitle}),(i,o)=>(e(),r(`h1`,a,n(t.pageTitle),1))}});export{o as t};

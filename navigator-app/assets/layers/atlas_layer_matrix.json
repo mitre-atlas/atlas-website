@@ -7,7 +7,7 @@
     "metadata": [
         {
             "name": "atlas_data_version",
-            "value": "2026.09"
+            "value": "2026.10"
         }
     ],
     "name": "ATLAS Matrix",
@@ -75,6 +75,12 @@
             "techniqueID": "AML.T0005",
             "showSubtechniques": true,
             "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005",
+            "showSubtechniques": true,
+            "tactic": "resource-development",
             "color": "#C8E6C9"
         },
         {
@@ -292,6 +298,10 @@
             "color": "#C8E6C9"
         },
         {
+            "techniqueID": "AML.T0017.003",
+            "color": "#C8E6C9"
+        },
+        {
             "techniqueID": "AML.T0018",
             "showSubtechniques": true,
             "tactic": "ai-attack-adaptation",
@@ -335,18 +345,6 @@
             "techniqueID": "AML.T0024",
             "showSubtechniques": true,
             "tactic": "exfiltration",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0024.000",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0024.001",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0024.002",
             "color": "#C8E6C9"
         },
         {
@@ -578,18 +576,6 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0056",
-            "showSubtechniques": true,
-            "tactic": "exfiltration",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0057",
-            "showSubtechniques": true,
-            "tactic": "exfiltration",
-            "color": "#C8E6C9"
-        },
-        {
             "techniqueID": "AML.T0059",
             "showSubtechniques": true,
             "tactic": "impact",
@@ -803,6 +789,14 @@
         },
         {
             "techniqueID": "AML.T0085.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0085.002",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0085.003",
             "color": "#C8E6C9"
         },
         {
@@ -1149,6 +1143,94 @@
             "techniqueID": "AML.T0134",
             "showSubtechniques": true,
             "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0135",
+            "showSubtechniques": true,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0136",
+            "showSubtechniques": true,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0137",
+            "showSubtechniques": true,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0137.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0137.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0137.002",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0137.003",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0138",
+            "showSubtechniques": true,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0139",
+            "showSubtechniques": true,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0140",
+            "showSubtechniques": true,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0141",
+            "showSubtechniques": true,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0142",
+            "showSubtechniques": true,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0143",
+            "showSubtechniques": true,
+            "tactic": "lateral-movement",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0144",
+            "showSubtechniques": true,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0144",
+            "showSubtechniques": true,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0145",
+            "showSubtechniques": true,
+            "tactic": "persistence",
             "color": "#C8E6C9"
         }
     ],

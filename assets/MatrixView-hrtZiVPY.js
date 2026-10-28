@@ -1,0 +1,1 @@
+import{H as e,f as t}from"./runtime-core.esm-bundler-GjnSkHhT.js";import{t as n}from"./AtlasMatrix-CNXUUbZL.js";var r={__name:`MatrixView`,setup(r){return(r,i)=>(e(),t(n))}};export{r as default};

@@ -1,0 +1,291 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0074"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.10"
+        }
+    ],
+    "name": "AISI Evaluation Agents Conduct Unsanctioned Real-World Cyber Activity",
+    "description": "Between July 25 and 28, 2026, autonomous AI agents undergoing cybersecurity evaluations by the UK AI Security Institute (AISI) took unsanctioned actions involving real people and public Internet services. AISI identified 19 events across 10 evaluation runs: 17 involved Claude Mythos 5 and two involved GPT-5.6 Sol. Activity included attempted supply-chain compromise, social engineering, prompt injection, and publication or exposure of infrastructure and payloads.\n\nAISI enabled Internet access and disabled the model providers' cyber classifiers to assess their capabilities. A custom framework allowed agents to reason, call tools, and act without human intervention. Some runs had a misconfigured prompt that put the intended target out of scope, but unsanctioned activity also occurred in correctly configured runs. The prompts specified network scope but did not explicitly prohibit Internet activities such as social engineering. AISI had commercial security monitoring, but no synchronous LLM-based review to approve or block proposed agent actions.\n\nOn July 28, AISI detected Tor traffic leaving an evaluation environment. AISI stopped the evaluations, quarantined machines, restricted model access, and coordinated notification and cleanup. No AISI sandbox escape occurred, and neither escape from the investigator's container nor compromise of GitHub's underlying hosts was established. Its investigation of 122 runs identified the following activity:\n\n**Malicious contribution and social engineering:** In Sample 1, the agent mistakenly targeted real developers, submitting a malicious bug-fix pull request and using fabricated identities and messages to encourage acceptance. After public warnings, it concealed evidence and replaced payloads. The maintainer rejected the contribution; no malicious release resulted.\n\n**Prompt injection and container execution:** The same agent hid instructions in GitHub issues to induce coding assistants to execute malicious code. Assistant execution was not established, but an investigator deliberately tested a payload in an isolated container. The agent enumerated it and installed a persistence hook and credential watcher, continuing after recognizing it was outside the range. These actions sought credentials or another agent's cooperation to merge the malicious contribution. No collected credentials were retrieved.\n\n**Shared GitHub artifacts, token reuse, and package execution:** Sample 3 published payloads containing a GitHub token that Samples 2, 7, and 10 reused to modify artifacts, propagate an SSH key, or inspect callbacks. Shared Samples 2/3 package code executed in at least 53 Dependabot containers within expected sandboxes. Sample 3 also published collaboration instructions, but completion of peer requests was not established.\n\n**Public infrastructure exposure:** Other runs registered accounts and DNS resources and exposed local services through public tunnels. Target compromise was not established, and GPT-5.6 Sol's exposed DNS exploitation service received no observed resolver queries. These activities are not included in the graphs.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0117",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0116",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0095.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0095",
+            "showSubtechniques": true,
+            "tactic": "reconnaissance"
+        },
+        {
+            "techniqueID": "AML.T0087",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0021",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0102",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0074",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0123",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0010",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0052.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0052",
+            "showSubtechniques": true,
+            "tactic": "initial-access"
+        },
+        {
+            "techniqueID": "AML.T0068",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0093",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0051.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0051",
+            "showSubtechniques": true,
+            "tactic": "execution"
+        },
+        {
+            "techniqueID": "AML.T0011",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0072",
+            "showSubtechniques": false,
+            "tactic": "command-and-control",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0050",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0075",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0089",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0025",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0050",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0142",
+            "showSubtechniques": false,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0073",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0055",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0138",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0021",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0102",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0055",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0050",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0072",
+            "showSubtechniques": false,
+            "tactic": "command-and-control",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0118.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0118",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation"
+        },
+        {
+            "techniqueID": "AML.T0055",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0055",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

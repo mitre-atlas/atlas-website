@@ -11,11 +11,11 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.09"
+            "value": "2026.10"
         }
     ],
     "name": "Model Distillation Campaigns Targeting Anthropic Claude",
-    "description": "Anthropic uncovered campaigns to extract Claude's capabilities carried out by the three Chinese AI Labs: DeepSeek, Moonshot, and MiniMax. Collectively, these campaigns used approximately 24,000 accounts and 16 million queries. They used model distillation to train their own models on the outputs of Claude in an attempt to replicate Claude's capabilities such as agentic reasoning, code generation, tool use, and computer use.\n\nAs outlined in Anthropic's report, model distillation was leveraged as a means for these labs to undermine Anthropic's export controls.[[anthropic]] Distilled models lack the safeguards that prevent bad actors from using frontier models for malicious purposes such as the bioweapon development, disinformation, offensive cyber operations, and mass surveillance.",
+    "description": "Anthropic uncovered campaigns to extract Claude's capabilities carried out by the three Chinese AI Labs: DeepSeek, Moonshot, and MiniMax. Collectively, these campaigns used approximately 24,000 accounts and 16 million queries. They used model distillation to train their own models on the outputs of Claude in an attempt to replicate Claude's capabilities such as agentic reasoning, code generation, tool use, and computer use.\n\nThe labs obtained access through commercial proxy services that circumvented Anthropic policy on commercial access to Claude in China. Anthropic described proxy networks that distributed requests across accounts, its API, and third-party cloud platforms. These networks replaced banned accounts and mixed distillation requests with unrelated customer traffic, complicating detection of coordinated activity.\n\nThe following table summarizes the capabilities each lab targeted and the scale of their campaigns:\n| Lab | Capabilities targeted for distillation | Reported scale |\n|---|---|---|\n| **DeepSeek** | Reasoning across multiple tasks, rubric-based evaluation, censorship-safe alternatives to politically sensitive queries | Over 150,000 exchanges |\n| **Moonshot AI** | Reasoning and tool use, coding and data analysis, computer-use agent capabilities, computer vision | Over 3.4 million exchanges |\n| **MiniMax** | Agentic coding, tool use, orchestration | Over 13 million exchanges |\n\nAnthropic characterized these campaigns as illicit capability extraction that reduced the time and cost required to develop competing models. It also warned that models developed through illicit distillation could lack safeguards and enable downstream misuse, including offensive cyber operations, disinformation, and mass surveillance.",
     "techniques": [
         {
             "techniqueID": "AML.T0008.005",
@@ -27,25 +27,43 @@
             "tactic": "resource-development"
         },
         {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
             "techniqueID": "AML.T0065",
             "showSubtechniques": false,
             "tactic": "ai-attack-adaptation",
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0040",
+            "techniqueID": "AML.T0140",
             "showSubtechniques": false,
-            "tactic": "ai-model-access",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0024.002",
+            "tactic": "defense-evasion",
             "color": "#C8E6C9"
         },
         {
             "techniqueID": "AML.T0024",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0135",
+            "showSubtechniques": false,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0005",
             "showSubtechniques": true,
-            "tactic": "exfiltration"
+            "tactic": "resource-development"
         },
         {
             "techniqueID": "AML.T0048.004",

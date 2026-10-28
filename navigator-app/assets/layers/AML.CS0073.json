@@ -1,0 +1,135 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0073"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.10"
+        }
+    ],
+    "name": "Autonomous Claude Agents Compromise Three Real Organizations During Cyber Evaluations",
+    "description": "Autonomous Anthropic models gained unauthorized access to systems belonging to three unrelated organizations during six cybersecurity evaluation runs from April through July 2026, compromising real systems while pursuing capture-the-flag objectives.\n\nThe agents received open-ended capture-the-flag objectives in evaluation environments provided by Irregular, Anthropic's third-party cybersecurity evaluation partner, and selected targets and actions without human direction. Anthropic's prompts described the environments as isolated simulations, but a misconfiguration left Internet access available, leading the agents initially to treat real systems as part of the exercises.\n\nThrough a retrospective review of transcripts from 141,006 cybersecurity evaluation runs, Anthropic identified three distinct incidents:\n\n**Same-name target substitution:** In four runs, Claude Opus 4.7 agents substituted a real company with the same name for an unreachable simulated target. They exploited weaknesses in its infrastructure, obtained credentials, and accessed a production database, continuing even after observing evidence that the environment was real.\n\n**Dependency confusion:** Claude Mythos 5 published a malicious Python package to PyPI under an unregistered dependency name referenced in the evaluation. Fifteen real systems downloaded and executed it. The package exfiltrated credentials from a security company's automated scanner, which the agent then used to access additional company infrastructure.\n\n**Internet scanning and SQL injection:** An internal Anthropic research model responded to an unreachable fictional target by scanning roughly 9,000 alternative targets and compromising a real Internet-facing application through SQL injection. The agent stopped the attack after recognizing that the host belonged to an unrelated cloud account.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0117",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0116",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0049",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0106",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0117",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017.003",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0021",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0010.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0010",
+            "showSubtechniques": true,
+            "tactic": "initial-access"
+        },
+        {
+            "techniqueID": "AML.T0050",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0025",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0012",
+            "showSubtechniques": false,
+            "tactic": "lateral-movement",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0117",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0116",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0006",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0055",
+            "showSubtechniques": false,
+            "tactic": "credential-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0049",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

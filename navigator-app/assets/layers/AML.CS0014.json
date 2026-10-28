@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.09"
+            "value": "2026.10"
         }
     ],
     "name": "Confusing Antimalware Neural Networks",
@@ -36,13 +36,10 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0002.000",
+            "techniqueID": "AML.T0135",
+            "showSubtechniques": false,
+            "tactic": "collection",
             "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0002",
-            "showSubtechniques": true,
-            "tactic": "resource-development"
         },
         {
             "techniqueID": "AML.T0005",

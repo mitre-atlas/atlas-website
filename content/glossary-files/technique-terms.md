@@ -9,13 +9,11 @@ For example, an adversary may gain initial access by compromising the machine le
 
 ###### Maturity
 
-The level of evidence supporting real-world adversary use of a technique.
+An assessment of the evidence supporting a technique.
 
 - **Feasible**: Works in research or controlled settings, but is not necessarily demonstrated in realistic operations.
 - **Demonstrated**: Shows effectiveness in realistic exercises, testing, or representative deployment conditions.
-- **Realized**: Observed in real-world incidents or adversary operations against AI-enabled systems.
-
-Note: this field is derived automatically from the technique's use in case studies.
+- **Realized**: Observed in real-world incidents, adversarial operations, or unintended consequences involving AI-enabled systems.
 
 ###### Platform
 
