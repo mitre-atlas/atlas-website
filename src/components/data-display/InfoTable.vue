@@ -1,7 +1,7 @@
 <template>
   <div>
     <v-row class="mb-3" v-if="userInput">
-      <v-col :cols="smAndDown ? 12 : ''">
+      <v-col :cols="smAndDown ? 12 : ''" class="table-control">
         <v-text-field
           v-if="includeSearch"
           v-model="search"
@@ -27,11 +27,18 @@
           </v-col>
         </v-row>
       </v-col>
-      <v-col v-if="categories.length > 0" :cols="smAndDown ? 6 : ''">
-        <TableFilter :categories="categories" @updateFilters="updateFilters" />
-      </v-col>
-      <v-col v-if="stages.length > 0" :cols="smAndDown ? 6 : ''">
-        <TableFilter :stages="stages" @updateFilters="updateFilters" />
+      <v-col
+        v-for="filter in availableFilters"
+        :key="filter.key"
+        :cols="smAndDown ? 12 : ''"
+        class="table-control"
+      >
+        <TableFilter
+          :model-value="filters[filter.key] || []"
+          :label="filter.label"
+          :options="filter.options"
+          @update:model-value="filters[filter.key] = $event"
+        />
       </v-col>
     </v-row>
     <v-data-table
@@ -39,6 +46,8 @@
       :headers="headers"
       :sortBy="objectTypePlural === 'studies' ? [{ key: 'id', order: 'desc' }] : []"
       :search="search"
+      :custom-key-filter="associationFilters"
+      filter-mode="union"
       items-per-page="-1"
     >
       <template #[`header.name`]="{ column, isSorted, getSortIcon }">
@@ -61,12 +70,59 @@
           <span v-if="'attack-reference' in item" class="attack-and">&</span>
         </router-link>
       </template>
-      <template v-for="col in customTableCol" #[`item.${col}`]="{ value }" :key="col">
-        <div
-          v-if="typeof value === 'string'"
-          v-html="mdAndUp ? md.render(value) : md.render(truncateText(value))"
+      <template v-for="col in customTableCol" #[`item.${col}`]="{ item, value }" :key="col">
+        <div v-if="col === 'entity-type'" class="d-flex align-center ga-2 flex-wrap">
+          <span class="w-100">{{ value }}</span>
+          <ActivityPurposeIcon
+            v-for="purpose in entityActivity[item.id]?.purposes || []"
+            :key="purpose"
+            :purpose="purpose"
+          />
+          <v-tooltip
+            v-if="entityActivity[item.id]?.hasReported"
+            text="Reported a case study"
+            location="top"
+          >
+            <template #activator="{ props }">
+              <span v-bind="props" tabindex="0" role="img" aria-label="Reported a case study">
+                <v-icon
+                  icon="mdi-file-document-check-outline"
+                  color="#00796B"
+                  size="small"
+                  aria-hidden="true"
+                />
+              </span>
+            </template>
+          </v-tooltip>
+          <v-tooltip
+            v-if="entityActivity[item.id]?.usesSoftware"
+            text="Uses software"
+            location="top"
+          >
+            <template #activator="{ props }">
+              <span v-bind="props" tabindex="0" role="img" aria-label="Uses software">
+                <v-icon
+                  icon="mdi-application-brackets-outline"
+                  color="#7B1FA2"
+                  size="small"
+                  aria-hidden="true"
+                />
+              </span>
+            </template>
+          </v-tooltip>
+        </div>
+        <AssociatedEntities
+          v-else-if="col === 'associated-entities'"
+          :items="Array.isArray(value) ? value : []"
         />
-        <div v-if="typeof value === 'object'">
+        <Tag
+          v-else-if="col === 'software-categories' && Array.isArray(value)"
+          :tags="value"
+          term-group="software-categories"
+        />
+        <div v-else-if="typeof value === 'string'" v-html="renderCell(value, item, col)" />
+        <span v-else-if="Array.isArray(value)">{{ value.join(', ') }}</span>
+        <div v-else-if="value && typeof value === 'object'">
           <router-link :to="value.route">
             {{ value.name }}
           </router-link>
@@ -81,22 +137,31 @@
 /**
  * Table containing an organized list of items of one object type.
  */
-import { computed, inject, ref, reactive } from 'vue'
+import { computed, inject, ref, reactive, watch } from 'vue'
 import AttackIconTooltip from '@/components/AttackIconToolTip.vue'
 import TableFilter from './TableFilter.vue'
+import Tag from './Tag.vue'
+import AssociatedEntities from './AssociatedEntities.vue'
+import ActivityPurposeIcon from './ActivityPurposeIcon.vue'
+import { filterAssociatedEntities } from '@/assets/associatedEntities.js'
 import { useRoute } from 'vue-router'
 import { capitalize, getFirstParagraph } from '@/assets/tools.js'
 import { isDataRouteTypeKey } from '@/assets/objectTypes.js'
 import { useDisplay } from 'vuetify'
+import { useMain } from '@/stores/main'
+import { resolveTableDescription, truncateTableText } from '@/assets/tableDescriptions.js'
+import { filterTableItems, getTableFilters } from '@/assets/tableFilters.js'
+import { ATLAS_TERM_CATALOG } from '@/config/atlasTermCatalog'
 
 const { smAndDown } = useDisplay()
 const { mdAndUp } = useDisplay()
 
 const md = inject('markdownit')
+const mainStore = useMain()
 
 const route = useRoute()
 
-const { objectTypePlural } = route.params
+const objectTypePlural = computed(() => route.params.objectTypePlural)
 
 const { items, itemType } = defineProps([
   /**
@@ -111,10 +176,7 @@ const { items, itemType } = defineProps([
   'itemType',
 ])
 
-const filters = reactive({
-  categories: [],
-  'lifecycle-phases': [],
-})
+const filters = reactive({})
 
 const hasItems = computed(() => Array.isArray(items) && items.length > 0)
 
@@ -131,19 +193,16 @@ const filteredItems = computed(() => {
   if (!hasItems.value) {
     return []
   }
-  if (filters.categories.length === 0 && filters['lifecycle-phases'].length === 0) {
-    return displayItems.value
-  }
-  return displayItems.value.filter((item) => {
-    return (
-      filters.categories.every((i) => (item.categories || []).includes(i)) &&
-      filters['lifecycle-phases'].every((i) => (item['lifecycle-phases'] || []).includes(i))
-    )
-  })
+  return filterTableItems(
+    displayItems.value,
+    availableFilters.value,
+    filters,
+    mainStore.getDataObjectById
+  )
 })
 
 const shouldUseFirstParagraphDescriptions = computed(() => {
-  const routeType = typeof objectTypePlural === 'string' ? objectTypePlural : ''
+  const routeType = typeof objectTypePlural.value === 'string' ? objectTypePlural.value : ''
   return isDataRouteTypeKey(routeType) || (routeType === 'tactics' && itemType === 'technique')
 })
 
@@ -168,40 +227,28 @@ const displayItems = computed(() => {
   })
 })
 
-function updateFilters(filterType, filterTerms) {
-  filters[filterType] = filterTerms
-}
+const availableFilters = computed(() =>
+  getTableFilters(
+    hasItems.value ? items : [],
+    !route.params.id && !itemType ? objectTypePlural.value : '',
+    mainStore.getDataObjectById,
+    ATLAS_TERM_CATALOG
+  )
+)
 
-const categories = computed(() => {
-  if (!hasItems.value) {
-    return []
+watch(
+  () => [objectTypePlural.value, route.params.version],
+  () => {
+    Object.keys(filters).forEach((key) => delete filters[key])
   }
-  return displayItems.value.reduce((categoryArr, dataObj) => {
-    if ('categories' in dataObj) {
-      dataObj.categories.forEach((category) => {
-        if (!categoryArr.includes(category)) {
-          categoryArr.push(category)
-        }
-      })
-    }
-    return categoryArr
-  }, [])
-})
+)
 
-const stages = computed(() => {
-  if (!hasItems.value) {
-    return []
+// Remove unavailable selections when the loaded dataset changes.
+watch(availableFilters, (definitions) => {
+  for (const key of Object.keys(filters)) {
+    const options = definitions.find((definition) => definition.key === key)?.options || []
+    filters[key] = filters[key].filter((value) => options.some((option) => option.value === value))
   }
-  return displayItems.value.reduce((lifecycleArr, dataObj) => {
-    if ('lifecycle-phases' in dataObj) {
-      dataObj['lifecycle-phases'].forEach((stage) => {
-        if (!lifecycleArr.includes(stage)) {
-          lifecycleArr.push(stage)
-        }
-      })
-    }
-    return lifecycleArr
-  }, [])
 })
 
 const headers = computed(() => {
@@ -212,7 +259,7 @@ const headers = computed(() => {
   const col3 = customTableCol.value.map((columnName) => {
     return {
       value: columnName,
-      title: capitalize(columnName),
+      title: columnName.split('-').map(capitalize).join(' '),
       sortable: false,
     }
   })
@@ -226,7 +273,33 @@ const customTableCol = computed(() => {
   return 'columnNames' in firstItem.value ? firstItem.value.columnNames : ['description']
 })
 
+const entityActivity = computed(() => {
+  if (!customTableCol.value.includes('entity-type')) return {}
+  return Object.fromEntries(
+    items.map((item) => {
+      const sections = mainStore.getRelationshipSections(item)
+      const purposes = sections.flatMap((section) =>
+        section.rows.map((row) => row.relationship['activity-purpose']).filter(Boolean)
+      )
+      return [
+        item.id,
+        {
+          purposes: [...new Set(purposes)],
+          hasReported: sections.some((section) => section.relationshipType === 'reported-by'),
+          usesSoftware: sections.some((section) => section.key === 'uses-entity-software'),
+        },
+      ]
+    })
+  )
+})
+
 const search = ref('')
+// Union keeps name/ID/description matches valid when this field does not match.
+const associationFilters = computed(() =>
+  customTableCol.value.includes('associated-entities')
+    ? { 'associated-entities': filterAssociatedEntities }
+    : {}
+)
 
 const includeSearch = computed(() => {
   if (!firstItem.value || typeof firstItem.value !== 'object') {
@@ -245,13 +318,20 @@ function toggleSearch() {
   search.value = ''
 }
 
-// Cut the displayed text down to at most 150 chars for mobile
-function truncateText(text) {
-  return text.length > 150 ? text.substring(0, 150) + '...' : text
+function renderCell(value, item, column) {
+  const maxLength = mdAndUp.value ? Infinity : 150
+  const text =
+    column === 'description'
+      ? resolveTableDescription(value, item, mainStore.getDataObjectById, maxLength).description
+      : truncateTableText(value, maxLength)
+  return md.render(text)
 }
 </script>
 
 <style scoped>
+.table-control {
+  min-width: min(220px, 100%);
+}
 .name-link-with-marker .attack-and {
   display: inline-block;
   margin-left: 2px;

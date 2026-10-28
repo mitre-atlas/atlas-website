@@ -41,7 +41,7 @@ export function getContributionTypeOptions(includeOther = true) {
 }
 
 export function isContributionTypeKey(typeKey) {
-  return isKnownTypeKey(typeKey)
+  return isKnownTypeKey(typeKey) && !['entities', 'software'].includes(typeKey)
 }
 
 export function getMatrixAssociations(typeKey = '') {
@@ -916,8 +916,18 @@ export function getContributionTypeKey(contributionObj) {
 export function validateContributionResumeFile(contributionObj) {
   const typeKey = getContributionTypeKey(contributionObj)
 
-  if (!typeKey) {
+  if (!typeKey || !isContributionTypeKey(typeKey)) {
     return ['This file is not a supported ATLAS contribution draft.']
+  }
+
+  const { root } = unwrapRoot(contributionObj)
+  if (
+    ['start-date', 'end-date', 'attributed-to'].some((key) => Object.hasOwn(root, key)) ||
+    Array.isArray(root['reported-by'])
+  ) {
+    return [
+      'This draft contains date ranges or entity relationships that the contribution form does not yet support.',
+    ]
   }
 
   const associationErrors = matrixAssociationErrors(contributionObj)

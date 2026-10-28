@@ -1,5 +1,5 @@
 <template>
-  <v-list v-if="sources.length" variant="flat">
+  <v-list v-if="sources.length" variant="flat" bg-color="transparent">
     <div v-for="(source, i) in sources" :key="i">
       <div v-if="i === editIndex" v-click-outside="closeEdit">
         <AddSource v-model="editSourceDraft" :editIndex="editIndex" :type="type" />
@@ -45,7 +45,7 @@
         <template v-slot:append>
           <v-icon
             icon="mdi-pencil"
-            color="#2D4863"
+            color="mediumNavy"
             class="opacity-100 mr-5"
             @click="startEdit(i, source)"
           />
@@ -54,7 +54,7 @@
               <v-icon
                 v-bind="props"
                 icon="mdi-delete-outline"
-                color="#2D4863"
+                color="mediumNavy"
                 class="opacity-100"
               />
             </template>

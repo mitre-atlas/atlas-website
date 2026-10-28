@@ -15,8 +15,12 @@
       {{ key }}:
     </span>
 
+    <AssociatedEntities
+      v-if="isAssociatedEntities"
+      :items="relatedObjs"
+    />
     <!-- Link to ATT&CK -->
-    <a v-if="isUrlObject" :href="relatedObjs.url" target="_blank" rel="noreferrer">
+    <a v-else-if="isUrlObject" :href="relatedObjs.url" target="_blank" rel="noreferrer">
       {{ relatedObjs.id }}
       <v-icon x-small> mdi-open-in-new </v-icon>
     </a>
@@ -53,6 +57,7 @@
       </span>
     </span>
 
+    <span v-else-if="objectType === 'aliases' && isStringArray">{{ value.join(', ') }}</span>
     <span v-else-if="isStringArray">
       <!-- Sort in alphabetical order -->
       <Tag :tags="sortedStringArray" :term-group="termGroup" />
@@ -71,6 +76,8 @@
 import { capitalizeSidebar } from '@/assets/tools.js'
 
 import Tag from '@/components/data-display/Tag.vue'
+import AssociatedEntities from './AssociatedEntities.vue'
+import { getAssociatedEntities } from '@/assets/associatedEntities.js'
 
 import {
   dataObjectToPluralTitle,
@@ -97,16 +104,21 @@ const { objectType, relatedObjs } = defineProps([
    * @type {Object[] or string}
    */
   'relatedObjs',
+  'references',
 ])
 
 // Threshold for how many individual values to display before summarizing counts
 const maxNumDisplay = 6
+const isAssociatedEntities = computed(
+  () => objectType === 'associated-entities' && getAssociatedEntities(relatedObjs).length > 0
+)
 
 /**
  * Whether to display this piece of data in the sidebar.
  * Used to apply bottom padding to the container div if so
  */
 const isVisible = computed(() => {
+  if (objectType === 'associated-entities') return isAssociatedEntities.value
   // Same conditions as if-else statements in template
   return (
     objectType === 'attack-reference' ||
@@ -206,6 +218,9 @@ const enumTagGroup = computed(() => {
   if (objectType === 'maturity') {
     return 'maturity'
   }
+  if (objectType === 'entity-type' || objectType === 'software-type') {
+    return objectType
+  }
 
   if (objectType === 'type') {
     return 'case-study-type'
@@ -256,6 +271,7 @@ const sortedStringArray = computed(() => {
  * @type {Boolean}
  */
 const doShowKey = computed(() => {
+  if (objectType === 'associated-entities') return isAssociatedEntities.value
   const firstItem = Array.isArray(relatedObjs) ? relatedObjs[0] : undefined
   return (
     // Same conditions as the template rendering,

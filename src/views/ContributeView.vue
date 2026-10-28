@@ -3,7 +3,7 @@
     <v-container class="text-mediumNavy pt-sm-16 mt-sm-16">
       <div class="text-h4 my-3 text-mediumNavy" style="line-height: 44px">
         Contribute to
-        <v-img src="@/assets/graphics/MITRE_ATLAS_dark.svg" width="240px" inline></v-img>
+        <AtlasWordmark width="240px" inline />
       </div>
       <v-row>
         <v-col cols="12" sm="8">
@@ -20,14 +20,14 @@
           </p>
         </v-col>
         <v-col style="align-content: center" cols="4" class="d-sm-block d-none">
-          <v-img src="@/assets/graphics/MITRE_Atlas_logo.svg" max-height="156px" />
+          <AtlasSymbol class="mx-auto" style="max-width: 156px" />
         </v-col>
       </v-row>
     </v-container>
     <v-container style="margin-top: 50px">
       <v-row justify="center">
         <v-col v-for="type in contributeTypes" :key="type.name" cols="12" sm="6" lg="3" xl="2">
-          <v-card class="fill-height d-flex flex-column bg-lightNavy rounded-lg py-2">
+          <v-card color="contributionCard" class="fill-height d-flex flex-column rounded-lg py-2">
             <v-card-title class="text-center" style="font-size: 30px">{{ type.name }}</v-card-title>
             <div class="horizontal-divider"></div>
             <v-card-text class="flex-grow-1 text-center pt-10">
@@ -58,7 +58,7 @@
       </div>
     </v-container>
   </div>
-  <v-container class="py-9 mx-3 mx-md-0" fluid style="background-color: #0e2f4f0d">
+  <v-container class="benefits-section py-9 mx-3 mx-md-0" fluid>
     <v-container>
       <div class="text-h4 my-3 text-mediumNavy">Benefits of Contributing</div>
       <v-row justify="space-evenly" class="mt-sm-16 mt-8">
@@ -71,7 +71,13 @@
           md="3"
           xl="2"
         >
-          <v-img :src="getIconPath(type.name)" max-height="100px"></v-img>
+          <img
+            class="benefit-icon mx-auto"
+            :class="{ 'benefit-icon--dark': theme.global.current.value.dark }"
+            :src="getIconPath(type.name)"
+            alt=""
+            aria-hidden="true"
+          />
           <div class="text-info text-h6 mt-8">{{ type.name }}</div>
           <p>{{ type.text }}</p>
         </v-col>
@@ -94,8 +100,13 @@
   </div>
 </template>
 <script setup>
+import AtlasWordmark from '@/components/AtlasWordmark.vue'
+import AtlasSymbol from '@/components/AtlasSymbol.vue'
 import ContributorsListView from '@/views/resources/ContributorsListView.vue'
 import { MITRE_TITLE } from '@/config/env'
+import { useTheme } from 'vuetify'
+
+const theme = useTheme()
 
 const contributeTypes = [
   {
@@ -145,11 +156,26 @@ const getIconPath = (iconName) => {
 }
 </script>
 <style scoped>
+.benefits-section {
+  background-color: rgb(var(--v-theme-lightSilver));
+}
+
+.benefit-icon {
+  display: block;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.benefit-icon--dark {
+  filter: brightness(0) invert(1);
+}
+
 .horizontal-divider {
   width: 260px;
   max-width: 75%;
   height: 0;
-  border-bottom: 0.5px solid white;
+  border-bottom: 0.5px solid currentColor;
   margin: auto;
 }
 </style>

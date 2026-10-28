@@ -4,9 +4,8 @@
     :href="item.link"
     target="_blank"
     rel="noreferrer"
-    dark
     variant="flat"
-    color="grey-lighten-4"
+    color="lightSilver"
   >
     <div class="d-flex flex-no-wrap align-center">
       <div size="72">

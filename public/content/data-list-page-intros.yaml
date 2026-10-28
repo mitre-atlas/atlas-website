@@ -1,17 +1,106 @@
 tactics: |
-  Tactics are tactical adversary goals during an attack. They represent the “why” of a technique: the reason for performing an action.
-  Tactics serve as useful contextual categories for individual techniques and cover standard notations for things adversaries do during an operation.
+  <p>
+  Tactics describe adversary objectives—the “why” behind an action. They group Techniques by the goals those Techniques help achieve.
   <sup><a href="https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf">[1]</a></sup>
 
-  MITRE ATLAS<sup>&trade;</sup> tactics represent new adversary goals particular to artificial intelligence systems, as well as tactics adapted from the MITRE ATT&CK<sup>&reg;</sup> Enterprise Matrix.
-  In those cases, ATT&CK tactic definitions are stretched to include ML concepts.
+  </p>
+  <p>
+  MITRE ATLAS<sup>&trade;</sup> Tactics cover objectives involving attacks against AI-enabled systems, abuse of AI capabilities, and harmful autonomous activity.
+  They include AI-specific objectives and Tactics adapted from MITRE ATT&CK<sup>&reg;</sup> Enterprise to reflect the AI context.
+  </p>
 techniques: |
-  Techniques describe the means by which adversaries achieve tactical goals. They represent “how” an adversary achieves a tactical objective by performing an action.
-  For example, an adversary may gain initial access by compromising the machine learning (ML) supply chain.
-
-  Techniques may also represent “what” an adversary gains by performing an action. This is a useful distinction for the ML Attack Staging tactic,
-  where the adversary is typically creating or modifying an ML artifact that will be used in a subsequent tactical objective.
-  There can be multiple techniques in each tactic category as there are many ways to achieve tactical objectives.
+  <p>
+  Techniques describe how adversaries pursue tactical objectives, or what they gain through an action to support a later objective.
   <sup><a href="https://attack.mitre.org/docs/ATTACK_Design_and_Philosophy_March_2020.pdf">[1]</a></sup>
+
+  </p>
+  <p>
+  ATLAS Techniques describe attacks against AI-enabled systems, abuse of AI capabilities, and harmful autonomous activity.
+  For example, an adversary may compromise an AI supply chain or inject instructions into content an AI assistant retrieves.
+  Sub-techniques describe more specific forms of a Technique. A Technique can support more than one Tactic, and an operation can combine multiple techniques.
+  </p>
 mitigations: |
-  Mitigations represent security concepts and classes of technologies that can be used to prevent a technique or sub-technique from being successfully executed.
+  <p>
+  Mitigations describe security concepts, practices, and technologies that can reduce the likelihood or impact of adversary Techniques and sub-Techniques.
+  Their relationships identify the behaviors they address, helping defenders select safeguards for AI-enabled systems and AI-enabled threats.
+  Use these mappings to inform defensive planning, then evaluate their effectiveness in the context of your system's architecture, permissions, and operating environment.
+  </p>
+studies: |
+  <p>
+    Case Studies document real-world incidents and realistic security exercises involving AI-enabled
+    systems. They show how AI systems can be targeted, how AI capabilities can be abused, and how
+    autonomous AI behavior can lead to harmful outcomes.
+  </p>
+  <p>
+    Each Case Study describes the activity, the systems involved, and the sequence of actions mapped
+    to ATLAS Tactics and Techniques. Together, these accounts connect individual Techniques to
+    concrete examples across predictive, generative, and agentic AI.
+  </p>
+  <p>Case studies are classified as:</p>
+  <ul class="pl-4 pb-4">
+    <li><strong>Incidents:</strong> Documented real-world events involving AI-enabled systems.</li>
+    <li>
+      <strong>Exercises:</strong> Demonstrations or security evaluations conducted under realistic
+      threat models and representative conditions.
+    </li>
+  </ul>
+  <p>
+    Where available, Case Studies link to attributed and reporting Entities and supporting
+    references. Use them to understand attack patterns, inform threat modeling, and develop security
+    evaluations relevant to your environment.
+  </p>
+entities: |
+  <p>
+    Entities identify the actors and reporters associated with activity documented in ATLAS. They
+    can represent an <strong>Activity Cluster</strong>--an adversary activity cluster tracked by a
+    common name in the security community--or an <strong>Organization</strong>, <strong>Team</strong>,
+    or <strong>Individual</strong>.
+  </p>
+  <p>An Entity’s activity is categorized by its intended purpose or unintended outcome:</p>
+  <ul class="pl-4 pb-4">
+    <li>
+      <strong>Adversarial Operation:</strong> Actions intended to compromise systems, abuse AI
+      capabilities, or achieve other malicious objectives.
+    </li>
+    <li>
+      <strong>Security Evaluation:</strong> Actions taken to identify vulnerabilities, test
+      defenses, or demonstrate threats through research and realistic exercises.
+    </li>
+    <li>
+      <strong>Unintended Consequence:</strong> Harmful behavior or outcomes arising without an
+      intended attack, such as an AI agent exceeding its assigned scope or permissions.
+    </li>
+  </ul>
+  <p>
+    Activity Purpose applies to individual relationships, so an Entity may be associated with
+    multiple purposes across its documented activity.
+  </p>
+  <p>
+    Relationships connect Entities to <strong>Techniques</strong> and <strong>Software</strong> they use,
+    <strong>Case Studies</strong> attributed to them, and <strong>Case Studies</strong> they report.
+    <strong>Associated Entities</strong> identifies related tracking designations; these may overlap
+    without representing exactly the same activity.
+  </p>
+  <p>
+    Icons beneath Entity Type summarize activity purposes and indicate whether an Entity has
+    reported a Case Study or uses Software.
+  </p>
+software: |
+  <p>
+    Software records describe malware and tools used in activity documented in ATLAS.
+    <strong>Malware</strong> represents software designed for malicious purposes, while
+    <strong>Tool</strong> includes legitimate capabilities that can be used in attacks or security
+    evaluations.
+  </p>
+  <p>
+    <strong>Software Categories</strong> describe the form of a capability, such as a program,
+    model, service, or AI agent. A Software record can have multiple categories.
+    <strong>Aliases</strong>
+    identify alternative names for the same Software.
+  </p>
+  <p>
+    Relationships connect Software to <strong>Techniques</strong> it implements,
+    <strong>Entities</strong> that use it, and <strong>Case Studies</strong> documenting its use.
+    Descriptions attached to these relationships explain how the Software supports a Technique or is
+    used in a particular context.
+  </p>

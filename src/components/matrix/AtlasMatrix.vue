@@ -1,10 +1,9 @@
 <template>
   <div>
     <div class="matrix-columns">
-      <div class="matrix-text">ATLAS Matrix for AI Systems</div>
       <div class="matrix-controls-group">
         <div class="matrix-filter">
-          <Fieldset class="fieldset-border">
+          <fieldset class="fieldset-border matrix-display-controls">
             <legend class="fieldset-legend">
               <span class="legend-with-info">
                 <v-tooltip
@@ -14,7 +13,12 @@
                   max-width="260"
                 >
                   <template #activator="{ props }">
-                    <v-icon v-bind="props" size="small" class="legend-info-icon"
+                    <v-icon
+                      v-bind="props"
+                      size="small"
+                      class="legend-info-icon"
+                      tabindex="0"
+                      aria-label="About subtechnique controls"
                       >mdi-information-outline</v-icon
                     >
                   </template>
@@ -22,17 +26,57 @@
                 Subtechniques
               </span>
             </legend>
-            <v-btn-toggle
-              v-model="expandAllIndex"
-              mandatory
-              variant="outlined"
-              density="compact"
-              class="subtechniques-toggle"
-            >
-              <v-btn value="0" size="small" class="text-capitalize">Expand all</v-btn>
-              <v-btn value="1" size="small" class="text-capitalize">Collapse all</v-btn>
-            </v-btn-toggle>
-          </Fieldset>
+            <div class="matrix-display-option">
+              <span class="matrix-control-label">Layout</span>
+              <v-btn-toggle
+                v-model="layout"
+                mandatory
+                variant="flat"
+                density="compact"
+                class="matrix-layout-toggle matrix-visibility-toggle"
+                selected-class="matrix-visibility-selected"
+                aria-label="Matrix layout"
+              >
+                <v-btn value="side" size="small" class="text-capitalize">Side</v-btn>
+                <v-btn value="flat" size="small" class="text-capitalize">Flat</v-btn>
+              </v-btn-toggle>
+            </div>
+            <div class="matrix-display-option matrix-visibility-controls">
+              <span class="matrix-control-label"
+                >Visibility
+                <span v-if="visibility === 'mixed'" class="matrix-mixed-label" role="status"
+                  >Mixed</span
+                ></span
+              >
+              <v-btn-toggle
+                :model-value="visibilitySelection"
+                :disabled="visibility === 'none'"
+                variant="flat"
+                density="compact"
+                class="matrix-visibility-toggle"
+                selected-class="matrix-visibility-selected"
+                aria-label="Subtechnique visibility"
+                @update:model-value="applyVisibility"
+              >
+                <v-btn
+                  value="expand"
+                  size="small"
+                  class="text-capitalize"
+                  aria-label="Expand all subtechniques"
+                  @click="expansion.setAll(true)"
+                  >Expand</v-btn
+                >
+                <v-btn
+                  value="collapse"
+                  size="small"
+                  class="text-capitalize"
+                  aria-label="Collapse all subtechniques"
+                  @click="expansion.setAll(false)"
+                  >Collapse</v-btn
+                >
+              </v-btn-toggle>
+            </div>
+          </fieldset>
         </div>
         <div class="matrix-filter">
           <Fieldset class="fieldset-border">
@@ -70,7 +114,7 @@
                   <v-chip
                     v-bind="props"
                     :variant="isPlatformSelected(platform) ? 'flat' : 'outlined'"
-                    color="navy"
+                    :color="isPlatformSelected(platform) ? 'navy' : 'muted'"
                     class="platform-chip"
                     @click="togglePlatform(platform)"
                   >
@@ -121,9 +165,9 @@
                   tick-size="3"
                   step="1"
                   class="slider-width"
-                  thumb-color="navy"
-                  track-color="#ccc"
-                  track-fill-color="navy"
+                  thumb-color="mediumNavy"
+                  track-color="silver"
+                  track-fill-color="mediumNavy"
                 />
               </template>
             </v-tooltip>
@@ -137,8 +181,9 @@
     </div>
     <MatrixAttackStyle
       :tactics="tactics"
-      :expand-all="expandAll"
-      :expand-all-revision="expandAllRevision"
+      :is-expanded="expansion.isExpanded"
+      :flat="layout === 'flat'"
+      @toggle="expansion.toggle"
       class="matrix-scroll-container"
       role="region"
       aria-label="ATLAS threat matrix, horizontally scrollable"
@@ -155,6 +200,7 @@
 import { ref, computed, watch } from 'vue'
 import { useMain } from '@/stores/main'
 import MatrixAttackStyle from './MatrixAttackStyle.vue'
+import { createMatrixExpansion, getMatrixVisibility } from '@/assets/matrixExpansion.js'
 import {
   getAtlasTermValues,
   getAtlasTermDescription,
@@ -171,15 +217,13 @@ const maturityLevelDescriptions = maturityLevels.map((value) =>
 const knownPlatforms = getAtlasTermValues('platforms')
 const knownPlatformSet = new Set(knownPlatforms)
 const subtechniquesTooltip =
-  'Expand or collapse subtechnique rows beneath each parent technique in the matrix.'
+  'Side shows children beside their parents; Flat stacks them below. Expand and Collapse apply to all techniques. Mixed means only some available techniques are expanded. Switching layouts preserves your selections.'
 
 const selectedCategoryIndex = ref(0)
-const expandAllIndex = ref('1')
+const layout = ref('side')
+const expansion = createMatrixExpansion()
 const selectedPlatforms = ref([])
 const hasInitializedPlatforms = ref(false)
-const expandAllRevision = ref(0)
-
-const expandAll = computed(() => expandAllIndex.value === '0')
 
 const selectedCategory = computed(() => maturityLevels[selectedCategoryIndex.value])
 
@@ -199,10 +243,6 @@ watch(
   },
   { immediate: true }
 )
-
-watch([selectedCategoryIndex, selectedPlatforms], () => {
-  expandAllRevision.value += 1
-})
 
 const shouldShowTechniqueForPlatforms = (technique) => {
   const techniquePlatforms = (technique.platforms || []).filter((platform) =>
@@ -276,6 +316,14 @@ const tactics = computed(() => {
 
   return []
 })
+
+const visibility = computed(() => getMatrixVisibility(tactics.value, expansion.isExpanded))
+const visibilitySelection = computed(() =>
+  ['expand', 'collapse'].includes(visibility.value) ? visibility.value : undefined
+)
+function applyVisibility(value) {
+  if (value === 'expand' || value === 'collapse') expansion.setAll(value === 'expand')
+}
 </script>
 
 <style scoped src="@/assets/matrix.css"></style>

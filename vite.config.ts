@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
+import { objectAvailabilityPlugin } from './build/objectAvailability.js'
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -19,6 +20,7 @@ export default defineConfig(({ mode }) => {
       target: 'esnext',
     },
     plugins: [
+      objectAvailabilityPlugin(),
       vueJsx(),
       vue({
         include: [/\.vue$/],

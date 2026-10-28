@@ -1,5 +1,28 @@
 # ATLAS Website Changelog
 
+## [5.5.0]() (2026-10-28)
+
+- Updated matrix styling
+  - Improved tooltips, added sub-technique counts, and consolidated layout and visibility controls, added flat view
+- Added search to navbar
+- Added dark/light mode toggle to navbar
+- Updated version badge in navbar
+  - Hide the badge when browsing the latest release
+  - Improved responsive navbar layout
+- Added Entities and Software pages
+  - Added entity badges for activity purpose, reported case studies, and software use
+  - Added case-study/software relationship tables in both directions, displaying relationship descriptions
+- Added table filters for entity type, software type and category, technique maturity, platform and tactic, and case-study type
+- Added unified Procedure Examples tables on technique pages
+- Added version navigation links to side panel on all objects
+- Updated Case Study Attack Chain visualization to support graph-based view
+- Added case-study actions to open Attack Flow in the Builder or download Attack Flow JSON
+- Added case-study date-range display, including ongoing activity
+- Added semantic tag highlighting for object and relationship descriptions
+- Reworked the General Information page with organized downloads and usage guidance
+- Fixed citation rendering in tables and duplicate techniques in tactic lists
+- Updated ATLAS data to version [version 2026.10](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md#2026.10-2026-10-28)
+
 ## [5.4.1]() (2026-09-15)
 
 - Fixed Knowledge Base Agent Page
@@ -7,6 +30,9 @@
 
 ## [5.4.0]() (2026-09-15)
 
+- Add version navigation links to side panel on all objects
+- Add Software and Groups
+- Updated Attack Chain visualization
 - Updated ATLAS data to [version 2026.09](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md#2026.09-2026-09-15)
 
 ## [5.3.0]() (2026-08-31)

@@ -4,7 +4,20 @@
       <p><span class="font-weight-bold">ID:</span> {{ dataObject.id }}</p>
       <div>
         <div v-for="(relatedObjs, objectType) in sidebarFields" :key="objectType">
-          <data-sidebar-entry :object-type="objectType" :related-objs="relatedObjs" />
+          <CaseStudyActor
+            v-if="
+              ['actor', 'reporter'].includes(String(objectType)) &&
+              dataObject['object-type'] === 'case-study'
+            "
+            :study="dataObject"
+            :field="String(objectType)"
+          />
+          <data-sidebar-entry
+            v-else
+            :object-type="objectType"
+            :related-objs="relatedObjs"
+            :references="dataObject.references || []"
+          />
         </div>
       </div>
       <div class="pb-4">
@@ -18,6 +31,7 @@
       <div v-if="sidebarVersionLink" class="pt-4">
         <v-divider class="mb-3" />
         <router-link :to="sidebarVersionLink.to">{{ sidebarVersionLink.label }}</router-link>
+        <SidebarVersionSteps :object="dataObject" />
       </div>
     </v-card-text>
   </v-card>
@@ -25,6 +39,8 @@
 
 <script setup lang="ts">
 import DataSidebarEntry from '@/components/data-display/DataSidebarEntry.vue'
+import CaseStudyActor from '@/components/data-display/CaseStudyActor.vue'
+import SidebarVersionSteps from '@/components/data-display/SidebarVersionSteps.vue'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { getAtlasTermDescription } from '@/config/atlasTermCatalog'
@@ -75,6 +91,24 @@ const sidebarFields = computed(() => {
   }
 
   setIfPresent('attack-reference', dataObject['attack-reference'])
+  setIfPresent('entity-type', dataObject['entity-type'])
+  if (dataObject['object-type'] === 'entity') {
+    setIfPresent('associated-entities', dataObject['associated-entities'])
+  }
+  if (dataObject['object-type'] === 'software') {
+    setIfPresent('aliases', dataObject.aliases)
+  }
+  setIfPresent('software-type', dataObject['software-type'])
+  setIfPresent('software-categories', dataObject['software-categories'])
+  mainStore.getRelationshipSections(dataObject).forEach((section) => {
+    if (
+      dataObject['object-type'] === 'case-study' &&
+      ['attributed-to', 'reported-by'].includes(section.relationshipType)
+    )
+      return
+    const count = new Set(section.rows.map((row: { object: { id: string } }) => row.object.id)).size
+    setIfPresent(`number-of-${section.title.toLowerCase().replace(/ /g, '-')}`, count)
+  })
   setIfPresent('subtechnique-of', related['parent-technique'])
   setIfPresent('tactics', related['tactics'])
 
@@ -112,8 +146,22 @@ const sidebarFields = computed(() => {
   if (dataObject['object-type'] === 'case-study') {
     setIfPresent('type', dataObject.type)
     setIfPresent('date', formatCaseStudyIncidentDate(dataObject))
-    setIfPresent('reporter', dataObject.reporter)
-    setIfPresent('actor', dataObject.actor)
+    if (
+      dataObject.reporter ||
+      mainStore
+        .getRelationshipSections(dataObject)
+        .some((section) => section.relationshipType === 'reported-by')
+    ) {
+      setIfPresent('reporter', dataObject.reporter || '')
+    }
+    if (
+      dataObject.actor ||
+      mainStore
+        .getRelationshipSections(dataObject)
+        .some((section) => section.relationshipType === 'attributed-to')
+    ) {
+      setIfPresent('actor', dataObject.actor || '')
+    }
     setIfPresent('target', dataObject.target)
   }
 

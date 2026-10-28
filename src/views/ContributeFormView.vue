@@ -4,7 +4,7 @@
       <v-container class="pt-sm-16 mt-sm-16">
         <div class="text-h4 my-3 text-mediumNavy" style="line-height: 44px">
           Contribute to
-          <v-img src="@/assets/graphics/MITRE_ATLAS_dark.svg" width="240px" inline></v-img>
+          <AtlasWordmark width="240px" inline />
         </div>
         <p>
           Thank you for your interest in contributing to MITRE ATLAS™! We highly value the
@@ -185,6 +185,7 @@
   </v-defaults-provider>
 </template>
 <script setup>
+import AtlasWordmark from '@/components/AtlasWordmark.vue'
 import FormStructure from '@/components/contribute-form/FormStructure.vue'
 import UploadContributionDialog from '@/components/contribute-form/UploadContributionDialog.vue'
 import { ref, onMounted, onBeforeUnmount, nextTick, watch, computed } from 'vue'
@@ -722,7 +723,7 @@ async function handleContributionUpload(contributionObj, filename) {
 
 .sticky-nav .v-list-item--active {
   border-left: 6px solid rgb(var(--v-theme-info));
-  background: #edf6fa;
+  background: rgb(var(--v-theme-backgroundBlue));
 }
 
 .sticky-nav .v-list-item--active .v-list-item-title {

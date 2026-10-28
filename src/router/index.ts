@@ -166,7 +166,7 @@ const routes = [
     component: () => import('../views/resources/UpdatesListView.vue'),
   },
   {
-    path: '/:objectTypePlural(tactics|techniques|mitigations|studies)',
+    path: '/:objectTypePlural(tactics|techniques|mitigations|studies|entities|software)',
     name: 'DataObjectList',
     meta: {
       section: 'data',
@@ -177,7 +177,7 @@ const routes = [
     component: () => import('../views/ObjectListView.vue'),
   },
   {
-    path: '/v/:version/:objectTypePlural(tactics|techniques|mitigations|studies)',
+    path: '/v/:version/:objectTypePlural(tactics|techniques|mitigations|studies|entities|software)',
     name: 'VersionedDataObjectList',
     meta: {
       section: 'data',
@@ -188,7 +188,7 @@ const routes = [
     component: () => import('../views/ObjectListView.vue'),
   },
   {
-    path: '/:objectTypePlural(tactics|techniques|mitigations|studies)/:id',
+    path: '/:objectTypePlural(tactics|techniques|mitigations|studies|entities|software)/:id',
     name: 'DataObjectDetail',
     meta: {
       section: 'data',
@@ -199,7 +199,7 @@ const routes = [
     component: () => import('../views/IDView.vue'),
   },
   {
-    path: '/v/:version/:objectTypePlural(tactics|techniques|mitigations|studies)/:id',
+    path: '/v/:version/:objectTypePlural(tactics|techniques|mitigations|studies|entities|software)/:id',
     name: 'VersionedDataObjectDetail',
     meta: {
       section: 'data',

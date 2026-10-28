@@ -201,72 +201,8 @@ export function isSchemaOutdated(yamlObj) {
   return yamlObj.meta.version !== schema.$version
 }
 
-/**
- * Returns a formatted date string from a case study object's incident date and granularity fields.
- * For use in date rendering on the website and PowerPoints.
- * @example
- * // Truncated case study object
- * const obj = {
- *  'incident-date': Date('2022-01-02')
- * }
- *
- * obj['incident-date-granularity'] = 'YEAR'
- * formatCaseStudyIncidentDate(obj) // '2022'
- *
- * obj['incident-date-granularity'] = 'MONTH'
- * formatCaseStudyIncidentDate(obj) // 'January 2022'
- *
- * obj['incident-date-granularity'] = 'DATE'
- * formatCaseStudyIncidentDate(obj) // 'January 2, 2022'
- * @param {object} caseStudy - Object as created by the case study builder
- * @returns {string} Long-form representation of the incident date
- */
-export function formatCaseStudyIncidentDate(caseStudy) {
-  const date = caseStudy.date
-  const dateGranularity = caseStudy['date-granularity']
-
-  if (!date) {
-    return ''
-  }
-
-  if (date instanceof Date) {
-    const dateOptions =
-      dateGranularity === 'Year'
-        ? { timeZone: 'UTC', year: 'numeric' }
-        : dateGranularity === 'Month'
-          ? { timeZone: 'UTC', year: 'numeric', month: 'long' }
-          : { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }
-    return date.toLocaleDateString('default', dateOptions)
-  }
-
-  const rawDate = String(date)
-
-  if (dateGranularity === 'Year') {
-    return rawDate.slice(0, 4)
-  }
-
-  const parts = rawDate.split('-')
-  const year = Number(parts[0])
-  const month = Number(parts[1] || 1)
-  const day = Number(parts[2] || 1)
-
-  if (!Number.isFinite(year) || !Number.isFinite(month) || !Number.isFinite(day)) {
-    return rawDate
-  }
-
-  const parsedDate = new Date(Date.UTC(year, month - 1, day))
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return rawDate
-  }
-
-  const dateOptions =
-    dateGranularity === 'Month'
-      ? { timeZone: 'UTC', year: 'numeric', month: 'long' }
-      : { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }
-
-  return parsedDate.toLocaleDateString('default', dateOptions)
-}
+// Keep this export stable for the sidebar and PowerPoint consumers.
+export { formatCaseStudyIncidentDate } from './caseStudyDates.js'
 
 /**
  * Allows the browser to download the provided text to the provided filename.
@@ -349,6 +285,11 @@ export function openNewTab(url) {
  */
 export function constructNavigatorLayerUrl(filename) {
   return new URL(`${filename}.json`, new URL(NAVIGATOR_LAYER_URL, window.location.origin)).href
+}
+
+/** Shared by the Navigator and Download Data menus. */
+export function downloadNavigatorLayer(studyId) {
+  downloadUrlAsFile(constructNavigatorLayerUrl(studyId), `${studyId}.json`)
 }
 
 /**

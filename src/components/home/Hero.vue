@@ -1,5 +1,10 @@
 <template>
-  <v-container fluid class="hero-image pa-0" align="center">
+  <v-container
+    fluid
+    class="hero-image pa-0"
+    :class="{ 'hero-image--dark': theme.global.current.value.dark }"
+    align="center"
+  >
     <AnnoucementBanner />
     <v-container
       fluid
@@ -13,13 +18,13 @@
       </h1>
 
       <div class="hero-actions d-flex flex-column align-center align-md-end mt-8 mt-md-0">
-        <div class="hero-stats d-flex flex-wrap flex-md-nowrap justify-center justify-md-end mb-4">
+        <div class="hero-stats d-flex flex-wrap justify-center mb-4">
           <matrix-stat
             v-for="stat in matrixStats"
             :key="stat.label"
             v-bind="stat"
             color="highlighter"
-            class="hero-stat me-2 me-sm-4 me-md-6"
+            class="hero-stat ma-0"
           ></matrix-stat>
         </div>
         <v-btn
@@ -38,13 +43,14 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useDisplay } from 'vuetify'
+import { useDisplay, useTheme } from 'vuetify'
 
 import AnnoucementBanner from '@/components/AnnouncementBanner.vue'
 import MatrixStat from '@/components/home/MatrixStat.vue'
 import { useMain } from '@/stores/main'
 
 const { mdAndUp } = useDisplay()
+const theme = useTheme()
 
 const store = useMain()
 
@@ -72,7 +78,14 @@ const buttonSize = computed(() => (mdAndUp.value ? 'x-large' : undefined))
 
 <style scoped>
 .hero-image {
+  --hero-fade-height: 0px;
   background:
+    /* Blend the image into the page behind the About section. */
+    linear-gradient(
+      to bottom,
+      transparent calc(100% - var(--hero-fade-height)),
+      rgb(var(--v-theme-background)) 100%
+    ),
     /* L to R */
     linear-gradient(90deg, rgba(var(--v-theme-navy), 0.85) 50%, rgba(var(--v-theme-navy), 0.5)),
     /*Top to Bottom, to align hero top color to app bar*/
@@ -83,12 +96,24 @@ const buttonSize = computed(() => (mdAndUp.value ? 'x-large' : undefined))
   background-position: center;
 }
 
+.hero-image--dark {
+  --hero-fade-height: 80px;
+}
+
 .tagline {
   font-family: 'TradeGothicBold';
 }
 
 .hero-actions {
   width: 100%;
+  max-width: 100%;
+}
+
+.hero-stats {
+  /* Let the CTA determine the group's width, then wrap stats within it. */
+  width: 0;
+  min-width: 100%;
+  gap: 1rem;
 }
 
 .hero-stat {
@@ -100,13 +125,9 @@ const buttonSize = computed(() => (mdAndUp.value ? 'x-large' : undefined))
 }
 
 @media (min-width: 960px) {
-  .hero-actions,
-  .hero-cta {
-    width: auto;
-  }
-
-  .hero-stat {
-    flex-basis: auto;
+  .hero-actions {
+    width: max-content;
+    flex-shrink: 0;
   }
 }
 </style>

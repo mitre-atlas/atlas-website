@@ -1,6 +1,6 @@
 <template>
   <v-form ref="formRef" @submit.prevent="handleAdd" validate-on="input">
-    <v-card variant="flat" class="overflow-visible">
+    <div>
       <ReferenceFields
         ref="referenceFieldsRef"
         v-model:description="source.title"
@@ -19,7 +19,7 @@
           :disabled="isAddDisabled"
         />
       </div>
-    </v-card>
+    </div>
   </v-form>
 </template>
 

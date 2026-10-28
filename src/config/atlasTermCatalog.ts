@@ -15,9 +15,16 @@ export type AtlasTermGroupKey =
   | 'number-of-case-studies'
   | 'number-of-mitigations'
   | 'number-of-techniques'
+  | 'entity-type'
+  | 'aliases'
+  | 'associated-entities'
+  | 'software-type'
+  | 'software-categories'
+  | 'activity-purpose'
 
 export type AtlasTermDefinition = {
   value: string
+  label?: string
   description: string
 }
 
@@ -30,7 +37,7 @@ export type AtlasTermGroup = {
 export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
   'attack-reference': {
     label: 'ATT&CK Reference',
-    description: 'The ATT&CK object this ATLAS tactic, technique, or mitigation was adapted from.',
+    description: 'The ATT&CK object this ATLAS object was adapted from.',
     values: [],
   },
   'subtechnique-of': {
@@ -51,13 +58,13 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
   actor: {
     label: 'Actor',
     description:
-      'The group or individual that performed this operation. This could be a threat group or bad actor responsible for the incident, the researchers, AI red team, or security group that performed the demonstration.',
+      'Includes entities attributed to this case study, followed by any authored actor text. Icons beside entity names indicate the activity purpose.',
     values: [],
   },
   reporter: {
     label: 'Reporter',
     description:
-      'The group or individual that identified and reported this incident or exercise. In the case of an exercise, this may be the Actor.',
+      'Entities that reported this incident, followed by any authored reporter text. Reporting is independent of attribution and does not imply participation in the activity.',
     values: [],
   },
   target: {
@@ -73,7 +80,8 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
   },
   maturity: {
     label: 'Maturity',
-    description: 'The level of evidence supporting real-world adversary use of a technique.',
+    description:
+      'An authored assessment of the evidence supporting a technique. It may exceed the minimum established by documented case studies and entity usage.',
     values: [
       {
         value: 'Feasible',
@@ -88,7 +96,7 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
       {
         value: 'Realized',
         description:
-          'Observed in real-world incidents or adversary operations against AI-enabled systems.',
+          'Observed in real-world incidents, adversarial operations, or unintended consequences involving AI-enabled systems.',
       },
     ],
   },
@@ -191,6 +199,92 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
       },
     ],
   },
+  'entity-type': {
+    label: 'Entity Type',
+    description: 'The kind of identity represented by this entity.',
+    values: [
+      {
+        value: 'Activity Cluster',
+        description: 'A cluster of related activity tracked as one identity.',
+      },
+      {
+        value: 'Organization',
+        description: 'An organization associated with documented activity.',
+      },
+      { value: 'Team', description: 'A team associated with documented activity.' },
+      { value: 'Individual', description: 'An individual associated with documented activity.' },
+    ],
+  },
+  aliases: {
+    label: 'Aliases',
+    description: 'Alternative names for the same software implementation.',
+    values: [],
+  },
+  'associated-entities': {
+    label: 'Associated Entities',
+    description:
+      'Other tracking designations associated with this entity, including any qualifications about the association.',
+    values: [],
+  },
+  'software-type': {
+    label: 'Software Type',
+    description: 'Whether this software is classified as malware or a tool.',
+    values: [
+      { value: 'Malware', description: 'Software classified as malicious.' },
+      { value: 'Tool', description: 'A tool used in documented activity.' },
+    ],
+  },
+  'software-categories': {
+    label: 'Software Categories',
+    description:
+      'The forms of this software, independently of whether it is a tool or malware. Multiple categories may apply.',
+    values: [
+      { value: 'program', label: 'Program', description: 'An executable program or application.' },
+      {
+        value: 'library',
+        label: 'Library',
+        description: 'Reusable software functionality integrated into other software.',
+      },
+      { value: 'model', label: 'Model', description: 'An AI or machine learning model.' },
+      { value: 'service', label: 'Service', description: 'Software exposed as a service.' },
+      {
+        value: 'ai-agent',
+        label: 'AI Agent',
+        description: 'An AI agent that carries out tasks or actions.',
+      },
+      {
+        value: 'ai-agent-framework',
+        label: 'AI Agent Framework',
+        description: 'A framework for building or operating AI agents.',
+      },
+      {
+        value: 'ai-agent-integration',
+        label: 'AI Agent Integration',
+        description: 'Software connecting AI agents to other tools or systems.',
+      },
+      {
+        value: 'prompt-package',
+        label: 'Prompt Package',
+        description: 'A packaged set of prompts or instructions.',
+      },
+    ],
+  },
+  'activity-purpose': {
+    label: 'Activity Purpose',
+    description:
+      'The purpose of the activity described by this relationship, rather than a classification of the entity.',
+    values: [
+      {
+        value: 'Adversarial Operation',
+        description: 'Activity conducted as an adversarial operation.',
+      },
+      { value: 'Security Evaluation', description: 'Activity conducted to evaluate security.' },
+      {
+        value: 'Unintended Consequence',
+        description: 'Activity resulting in an unintended consequence.',
+      },
+    ],
+  },
   'number-of-case-studies': {
     label: 'Number of Case Studies',
     description: 'Shows how many case studies employ this technique.',
@@ -210,6 +304,11 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
 
 export function isAtlasTermGroupKey(value: string): value is AtlasTermGroupKey {
   return Object.prototype.hasOwnProperty.call(ATLAS_TERM_CATALOG, value)
+}
+
+export function getAtlasTermLabel(group: string, value: string): string {
+  if (!isAtlasTermGroupKey(group)) return value
+  return ATLAS_TERM_CATALOG[group].values.find((term) => term.value === value)?.label || value
 }
 
 export function getAtlasGroupDescription(groupKey: string): string {

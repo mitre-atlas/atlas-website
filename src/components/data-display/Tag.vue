@@ -19,7 +19,7 @@
           v-bind="props"
         >
           <span class="term-chip-dot" aria-hidden="true"></span>
-          <span class="term-chip-text">{{ tag }}</span>
+          <span class="term-chip-text">{{ getAtlasTermLabel(termGroup, tag) }}</span>
         </v-chip>
       </template>
     </v-tooltip>
@@ -29,7 +29,11 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { getDescriptions } from '@/assets/tools.js'
-import { getAtlasTermDescription, isAtlasTermGroupKey } from '@/config/atlasTermCatalog'
+import {
+  getAtlasTermDescription,
+  getAtlasTermLabel,
+  isAtlasTermGroupKey,
+} from '@/config/atlasTermCatalog'
 
 const { tags, termGroup } = defineProps([
   /**
@@ -65,7 +69,11 @@ const chipClass = computed(() => {
   }
 })
 
-fetchDescriptions()
+// Centralized term groups already contain their definitions. In particular,
+// relationship tables should not fetch legacy definitions for every purpose badge.
+if (typeof termGroup !== 'string' || !isAtlasTermGroupKey(termGroup)) {
+  fetchDescriptions()
+}
 
 async function fetchDescriptions() {
   try {

@@ -9,7 +9,7 @@
  * cannot have inner text.
  */
 .deemphasis {
-  color: #6b7279;
+  color: rgb(var(--v-theme-muted));
 }
 
 .matrix-header {
@@ -18,13 +18,13 @@
 }
 
 .bg-alternate {
-  background-color: #f2f2f2 !important;
+  background-color: rgb(var(--v-theme-lightSilver)) !important;
 }
 
 /******/
 .matrix-container {
   border: 1px solid #dfdfdf;
-  background: white;
+  background: rgb(var(--v-theme-surface));
 }
 .matrix-container + .matrix-container {
   margin-top: to-rem(16);
@@ -64,20 +64,22 @@
   right: 0;
 }
 .matrix-container .scroll-indicator-group .scroll-indicator.right.show .cover {
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.001), white);
+  background: linear-gradient(to right, transparent, rgb(var(--v-theme-surface)));
 }
 .matrix-container .scroll-indicator-group .scroll-indicator.left .cover {
   left: 0;
 }
 .matrix-container .scroll-indicator-group .scroll-indicator.left.show .cover {
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.001), white);
+  background: linear-gradient(to left, transparent, rgb(var(--v-theme-surface)));
 }
 
 .matrix {
+  --matrix-rail-color: #545e67;
+  --matrix-rail-width: 3px;
   white-space: normal;
   line-height: 14px;
 }
-.matrix.side .tactic {
+.matrix .tactic {
   padding: 2px;
   width: 1%;
   vertical-align: top;
@@ -91,190 +93,156 @@
   margin-left: 1px;
   white-space: nowrap;
 }
-.matrix.side .tactic.name,
-.matrix.side .tactic.count {
-  text-align: center;
-  font-size: 16px;
-}
-.matrix.side .tactic.name {
-  font-weight: bold;
-}
-.matrix.side .tactic.count {
-  font-size: 13px;
-  border-bottom: 1px solid black;
-  padding-bottom: 5px;
-  margin-bottom: 5px;
-}
-.matrix.side .tactic .techniques-table {
-  border-collapse: collapse;
-  width: 100%;
-}
-.matrix.side .tactic .techniques-table tr,
-.matrix.side .tactic .techniques-table td {
-  padding: 0;
-}
-.matrix.side .tactic .techniques-table tr {
-  height: 1px;
-}
-.matrix.side .tactic .supertechnique {
-  border-collapse: collapse;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-}
-.matrix.side .tactic .supertechnique td {
-  padding: 0;
-  vertical-align: top;
-}
-.matrix.side .tactic .supertechnique td.technique {
-  outline: 1px solid #6b7279;
-  outline-offset: -1px;
-}
-.matrix.side .tactic .subtechniques {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  margin-left: -1px;
-  border-left: 2px solid #6b7279;
-  outline: 1px solid #6b7279;
-  outline-offset: -1px;
+.matrix .matrix-name-ending {
+  display: inline;
   white-space: nowrap;
-  vertical-align: top;
 }
-.matrix.side .tactic .subtechniques.hidden {
-  display: none;
+.matrix .matrix-subtechnique-count {
+  margin-left: 3px;
+  font-size: 10px;
+  line-height: 0;
+  color: rgb(var(--v-theme-muted));
+  vertical-align: sub;
 }
-.matrix.side .tactic .subtechniques .subtechnique {
-  height: 100%;
-  flex-grow: 1;
-}
-.matrix.side .tactic .handle {
-  text-align: center;
-  vertical-align: middle;
-  transform: rotate(-90deg);
-  color: #f2f2f2;
-  width: 12px;
-  height: 12px;
-  font-size: 16px;
-  line-height: 12px;
-}
-.matrix.side .sidebar {
-  min-width: 8px;
-  width: 12px;
-  padding: 0;
-  background: #6b7279;
-  cursor: pointer;
-  position: relative;
-  vertical-align: middle;
-}
-.matrix.side .sidebar .angle {
-  display: none;
-}
-.matrix.side .sidebar.expanded .angle {
-  margin: 0 auto;
-  height: 12px;
-  display: block;
-  position: absolute;
-  background: white;
-}
-.matrix.side .sidebar.expanded .angle svg {
-  fill: #6b7279;
-  vertical-align: baseline;
-}
-.matrix.side .sidebar.expanded .angle.top {
-  top: 0px;
-}
-.matrix.side .sidebar.expanded .angle.bottom {
-  bottom: 0px;
-}
-.matrix.flat .tactic {
-  margin-right: 5px;
-  width: 1%;
-  vertical-align: top;
-}
-.matrix.flat .tactic.name,
-.matrix.flat .tactic.count {
+.matrix .tactic.name,
+.matrix .tactic.count {
   text-align: center;
   font-size: 16px;
 }
-.matrix.flat .tactic.name {
+.matrix .tactic.name {
   font-weight: bold;
 }
-.matrix.flat .tactic.count {
+.matrix .tactic.count {
   font-size: 13px;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid rgb(var(--v-theme-on-surface));
   padding-bottom: 5px;
   margin-bottom: 5px;
 }
-.matrix.flat .tactic .subtechniques-row.hidden {
-  display: none;
-}
-.matrix.flat .tactic .supertechnique {
+.matrix .techniques-table {
   border-collapse: collapse;
   width: 100%;
-  padding: 0;
-  margin: 0;
 }
-.matrix.flat .tactic .supertechnique td {
+.matrix .techniques-table td {
   padding: 0;
   vertical-align: top;
 }
-.matrix.flat .tactic .supertechnique td.sidebar.technique {
-  min-width: 8px;
-  width: 12px;
-  padding: 0;
+.matrix .matrix-technique-card {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #cbd3da;
+  border-radius: 3px;
+  background: rgb(var(--v-theme-surface));
+}
+.matrix .matrix-technique-card.is-expanded {
+  border-color: #91a4b4;
+}
+.matrix .matrix-technique-card .technique-cell {
+  flex: 1;
+  min-width: 0;
+}
+.matrix .matrix-expand-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  min-height: 30px;
   background: #6b7279;
-  cursor: pointer;
-  vertical-align: middle;
-}
-.matrix.flat .tactic .supertechnique td.sidebar.technique .handle {
-  text-align: center;
-  vertical-align: middle;
-  transform: rotate(-90deg);
   color: #f2f2f2;
-  width: 12px;
-  height: 9px;
-  font-size: 16px;
-  line-height: 12px;
+  border-right: 1px solid #59636c;
+  border-radius: 2px 0 0 2px;
+  cursor: pointer;
 }
-.matrix.flat .tactic .supertechnique td.sidebar.subtechniques svg {
-  fill: #6b7279;
-  vertical-align: baseline;
+.matrix .matrix-technique-card--side .matrix-expand-button {
+  border-right: 0;
+  border-left: 1px solid #59636c;
+  border-radius: 0 2px 2px 0;
 }
-.matrix.flat .tactic .supertechnique td.sidebar {
-  border-right: 2px solid #6b7279;
+.matrix .matrix-technique-card.is-expanded .matrix-expand-button {
+  background: var(--matrix-rail-color);
 }
-.matrix.flat .tactic .supertechnique td.technique {
-  outline: 1px solid #6b7279;
-  outline-offset: -1px;
+.matrix .matrix-technique-card--side.is-expanded {
+  border-right-color: var(--matrix-rail-color);
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
-.matrix.flat .tactic .more-icon {
-  transition: all ease 0.125s;
-  vertical-align: top;
-  transform: scale(0.5) rotate(-90deg);
-  width: 12px;
-  height: 12px;
+.matrix .matrix-technique-card--side.is-expanded .matrix-expand-button {
+  border-radius: 0;
 }
-.matrix.flat .tactic .more-icon.expanded {
-  transform: scale(0.5);
+.matrix .matrix-technique-card--flat.is-expanded {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.matrix .matrix-technique-card--flat.is-expanded .matrix-expand-button {
+  border-bottom-left-radius: 0;
+}
+.matrix .matrix-expand-button:hover,
+.matrix .matrix-technique-card.is-expanded .matrix-expand-button:hover {
+  background: #414b54;
+}
+.matrix .matrix-expand-handle {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 0;
+  line-height: 0;
+}
+.matrix .matrix-expand-handle::before,
+.matrix .matrix-expand-handle::after {
+  content: '';
+  width: 1px;
+  height: 7px;
+  background: currentColor;
+}
+.matrix .technique-cell a:hover {
+  background: rgb(var(--v-theme-backgroundBlue));
+}
+.matrix .matrix-subtechnique {
+  border: 1px solid #cbd3da;
+  border-left: 0;
+  border-radius: 0;
+  background: rgb(var(--v-theme-lightSilver));
+}
+.matrix .matrix-subtechnique-stack > .matrix-subtechnique:first-child {
+  border-top-right-radius: 2px;
+}
+.matrix .matrix-subtechnique-stack > .matrix-subtechnique:last-child {
+  border-bottom-right-radius: 2px;
+}
+/* Overlap adjoining outlines so stacked boxes share a single-pixel border. */
+.matrix .matrix-subtechnique + .matrix-subtechnique,
+.matrix .techniques-table > tbody + tbody > .technique-row .matrix-technique-card,
+.matrix
+  .techniques-table
+  > tbody
+  + tbody
+  > .technique-row
+  > .side-subtechniques
+  > .matrix-subtechnique-stack {
+  margin-top: -1px;
+}
+.matrix .matrix-subtechnique-stack {
+  border-left: var(--matrix-rail-width) solid var(--matrix-rail-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.matrix.flat .flat-subtechnique-cell {
+  margin-top: -1px;
+  margin-left: 8px;
+}
+.matrix .technique-cell a:focus-visible,
+.matrix .matrix-expand-button:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: -2px;
 }
 .matrix .technique-cell {
-  height: 100%;
   display: flex;
   align-items: center;
   font-size: 13px;
-  line-height: 14px;
-  outline: 1px solid transparent;
-  outline-offset: -1px;
+  line-height: 1.35;
 }
 .matrix .technique-cell a {
   display: block;
   width: 100%;
-  height: 100%;
-  padding: 7px 3px;
-}
-.matrix .technique-cell:not(.colored):not(.supertechniquecell) {
-  outline-color: #dfdfdf;
+  padding: 8px 6px;
 }
 
 .matrix-controls {
@@ -284,11 +252,11 @@
 }
 .matrix-controls button {
   border-color: #dfdfdf;
-  background: white;
-  color: #39434c;
+  background: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-on-surface));
 }
 .matrix-controls button:hover {
-  background: whitesmoke;
+  background: rgb(var(--v-theme-lightSilver));
 }
 
 .matrix-scroll-container {
@@ -307,8 +275,8 @@
   color: rgba(var(--v-theme-on-surface), 0.7);
 }
 .matrix-controls .layout-button:active {
-  color: #16181b;
-  background-color: #f8f9fa;
+  color: rgb(var(--v-theme-on-surface));
+  background-color: rgb(var(--v-theme-lightSilver));
 }
 
 .center-controls .matrix-controls .btn-toolbar {
@@ -367,7 +335,7 @@
 }
 
 .legend-info-icon {
-  color: #0d2f4f;
+  color: rgb(var(--v-theme-mediumNavy));
   opacity: 0.8;
 }
 
@@ -377,8 +345,40 @@
   white-space: normal;
 }
 
-.subtechniques-toggle .v-btn {
-  text-transform: none;
+.matrix-filter .matrix-display-controls {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.matrix-layout-toggle {
+  flex: 0 0 auto;
+}
+.matrix-display-option {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.matrix-control-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(var(--v-theme-muted));
+}
+.matrix-visibility-controls {
+  border-left: 1px solid #d5dce2;
+  padding-left: 12px;
+}
+.matrix-visibility-toggle {
+  border: 1px solid #d5dce2;
+  border-radius: 4px;
+  background: rgb(var(--v-theme-lightSilver));
+}
+.matrix-visibility-toggle :deep(.matrix-visibility-selected) {
+  background: #0d2f4f;
+  color: white;
+}
+.matrix-mixed-label {
+  margin-left: 6px;
+  font-weight: 400;
+  font-style: italic;
 }
 
 .matrix-filter .slider-width {
@@ -451,6 +451,23 @@
   border: 1px solid #ccc;
   border-radius: 12px;
   padding: 6px;
+}
+
+@media (max-width: 599px) {
+  .matrix-filter .matrix-display-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .matrix-visibility-controls {
+    border-left: 0;
+    border-top: 1px solid #d5dce2;
+    padding-left: 0;
+    padding-top: 8px;
+  }
+  .matrix-layout-toggle,
+  .matrix-visibility-toggle {
+    align-self: flex-start;
+  }
 }
 
 @media (max-width: 959px) {

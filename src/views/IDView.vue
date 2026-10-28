@@ -10,7 +10,7 @@
           :current-technique="dataObject"
         />
         <v-list-item>
-          <div v-html="markdown.render(descriptionWithCitations)" />
+          <AtlasMarkdown :text="descriptionWithCitations" />
         </v-list-item>
         <div v-if="orderedReferences.length > 0" class="ml-4 mt-6">
           <p class="text-h5 mb-3">References</p>
@@ -33,6 +33,16 @@
         <DataSidebar :data-object="dataObjectWithRelations" variant="outlined" />
       </v-col>
     </v-row>
+    <AssociatedEntitiesTable
+      v-if="dataObject['object-type'] === 'entity'"
+      :items="dataObject['associated-entities'] || []"
+      :references="dataObject.references || []"
+    />
+    <ProcedureExamplesTable
+      v-if="dataObject['object-type'] === 'technique'"
+      :items="procedureExamples"
+    />
+    <RelationshipSections v-else :object="dataObject" />
     <div v-for="(entry, entryIndex) in orderedObjects" :key="entryIndex">
       <DataSection
         v-for="(relatedObjs, objectType) in entry"
@@ -52,8 +62,13 @@
 <script setup>
 import { useMain } from '@/stores/main'
 import { useRoute } from 'vue-router'
-import { computed, inject } from 'vue'
+import { computed } from 'vue'
+import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
 import DataSection from '@/components/data-display/DataSection.vue'
+import RelationshipSections from '@/components/data-display/RelationshipSections.vue'
+import ProcedureExamplesTable from '@/components/data-display/ProcedureExamplesTable.vue'
+import AssociatedEntitiesTable from '@/components/data-display/AssociatedEntitiesTable.vue'
+import { getProcedureExamples } from '@/assets/procedureExamples.js'
 import DataSidebar from '@/components/data-display/DataSidebar.vue'
 import TechniqueSubtechniques from '@/components/data-display/TechniqueSubtechniques.vue'
 
@@ -66,7 +81,6 @@ import { useDisplay } from 'vuetify'
 // mobile boolean for contitional rendering
 const { mdAndUp } = useDisplay()
 
-const markdown = inject('markdownit')
 const mainStore = useMain()
 
 // Collect the plural of the object type (tactics, techniques, etc) and the object ID from the URL
@@ -140,6 +154,7 @@ const mappedMitigations = computed(() => {
         .getDataObjectById(item.id)
         ?.mitigates?.find((rel) => rel.technique === dataObject.value.id)?.description ||
       item.description,
+    descriptionReferences: mainStore.getDataObjectById(item.id)?.references || [],
     columnNames: ['description'],
   }))
 })
@@ -160,6 +175,7 @@ const mitigationTechniques = computed(() => {
         id: technique.id,
         name: technique.name,
         description: rel.description || '',
+        descriptionReferences: mitigation.references || [],
         route: technique.route,
         'object-type': 'technique',
         ...('attack-reference' in technique
@@ -174,50 +190,15 @@ const mitigationTechniques = computed(() => {
 })
 
 const procedureExamples = computed(() => {
-  if (!relatedObjects.value['case-study'] || dataObject.value?.['object-type'] !== 'technique') {
-    return undefined
-  }
-
-  const tacticLookup = new Map(
-    (relatedObjects.value.tactic || relatedObjects.value.tactics || []).map((tactic) => [
-      tactic.id,
-      tactic,
-    ])
+  if (dataObject.value?.['object-type'] !== 'technique') return []
+  const studies = (relatedObjects.value['case-study'] || []).map((study) =>
+    mainStore.getDataObjectById(study.id)
   )
-
-  const procedureExamplesList = []
-  relatedObjects.value['case-study'].forEach((caseStudyRef) => {
-    const caseStudy = mainStore.getDataObjectById(caseStudyRef.id)
-    if (!caseStudy) {
-      return
-    }
-
-    ;(caseStudy.attack_chain || []).forEach((step) => {
-      if (step.technique === dataObject.value.id) {
-        const tactic = tacticLookup.get(step.tactic)
-        if (!tactic) {
-          return
-        }
-
-        procedureExamplesList.push({
-          id: caseStudy.id,
-          name: caseStudy.name,
-          actor: caseStudy.actor,
-          tactic: {
-            name: tactic.name,
-            route: tactic.route,
-          },
-          description: step.description,
-          'object-type': 'procedure_examples',
-          label: caseStudy.name,
-          columnNames: ['actor', 'tactic', 'description'],
-          route: caseStudy.route,
-        })
-      }
-    })
-  })
-
-  return procedureExamplesList.length > 0 ? procedureExamplesList : undefined
+  return getProcedureExamples(
+    dataObject.value,
+    studies,
+    mainStore.getRelationshipSections(dataObject.value)
+  )
 })
 
 const tacticTechniquesTableRows = computed(() => {
@@ -246,14 +227,13 @@ const filteredRelatedObjects = computed(() => {
     ...(tacticTechniquesTableRows.value ? { technique: tacticTechniquesTableRows.value } : {}),
     ...(mappedMitigations.value ? { mitigation: mappedMitigations.value } : {}),
     ...(mitigationTechniques.value ? { technique: mitigationTechniques.value } : {}),
-    ...(procedureExamples.value ? { procedure_examples: procedureExamples.value } : {}),
   }
 
   return Object.fromEntries(Object.entries(merged).filter(([key]) => !ignore.has(key)))
 })
 
 const orderedObjects = computed(() => {
-  const order = ['procedure_examples', 'case-study', 'mitigation', 'technique']
+  const order = ['case-study', 'mitigation', 'technique']
   const orderedObjs = []
   order.forEach((k) => {
     if (Object.keys(filteredRelatedObjects.value).includes(k)) {

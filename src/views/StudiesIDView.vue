@@ -4,7 +4,7 @@
 
     <v-row align="start">
       <v-col cols="12" md="9">
-        <p class="pl-3 ml-6" v-html="md.render(descriptionWithCitations)" />
+        <AtlasMarkdown class="pl-3 ml-6" :text="descriptionWithCitations" />
       </v-col>
       <v-col cols="12" md="3">
         <DataSidebar :data-object="studyWithRelations" variant="outlined" />
@@ -21,14 +21,17 @@
       <v-col>
         <div class="text-h5 ml-6 text-capitalize">Attack Chain</div>
       </v-col>
-      <v-col class="text-right" v-if="!hide_layers_for_studies.includes(study.id)">
-        <NavigatorLayerDropdown :study="study" />
+      <v-col cols="12" md="auto" class="d-flex flex-wrap justify-end ga-2">
+        <NavigatorLayerDropdown v-if="!hide_layers_for_studies.includes(study.id)" :study="study" />
+        <AttackFlowDropdown :study="study" />
       </v-col>
     </v-row>
 
     <v-row>
       <ProcedureTimeline :study="study" />
     </v-row>
+
+    <RelationshipSections :object="study" />
 
     <div v-if="orderedReferences.length > 0" class="ml-6">
       <p class="text-h5 mt-10">References</p>
@@ -57,16 +60,17 @@
 <script setup>
 import { useMain } from '@/stores/main'
 import { useRoute } from 'vue-router'
-import { computed, inject } from 'vue'
+import { computed } from 'vue'
+import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
 import ErrorNotFoundView from './ErrorNotFoundView.vue'
 import { getReferenceDisplayText, resolveDescriptionCitations } from '@/assets/tools.js'
 import ProcedureTimeline from '@/components/ProcedureTimeline.vue'
 import DownloadDataDropdown from '@/components/DownloadDataDropdown.vue'
 import DataSidebar from '@/components/data-display/DataSidebar.vue'
+import RelationshipSections from '@/components/data-display/RelationshipSections.vue'
 import NavigatorLayerDropdown from '@/components/NavigatorLayerDropdown.vue'
+import AttackFlowDropdown from '@/components/AttackFlowDropdown.vue'
 import { useHead } from '@unhead/vue'
-
-const md = inject('markdownit')
 
 const mainStore = useMain()
 

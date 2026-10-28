@@ -1,14 +1,14 @@
 <template>
-  <v-container class="home-panel" style="max-width: 750px">
+  <v-container class="home-panel about-panel" style="max-width: 750px">
     <v-row align="center" justify="center">
       <v-col>
-        <v-card flat>
+        <v-card flat color="transparent">
           <v-card-title class="d-flex ga-5 justify-center">
-            <v-img src="@/assets/graphics/MITRE_Atlas_logo.svg" max-width="80px"></v-img>
-            <v-img src="@/assets/graphics/MITRE_ATLAS_dark.svg" max-width="400px"></v-img>
+            <AtlasSymbol style="max-width: 80px" />
+            <AtlasWordmark max-width="400px" />
           </v-card-title>
           <v-card-text>
-            <div class="text-mediumNavy text-justify" style="font-size: 16px; margin-top: 40px">
+            <div class="about-description" style="font-size: 16px; margin-top: 40px">
               ATLAS is a globally accessible, living knowledge base of adversary tactics and techniques involving AI, including attacks against AI-enabled systems, abuse or manipulation of AI capabilities, and harmful autonomous behavior materially enabled by AI. ATLAS is based on empirical evidence from observations of real-world attacks as well as realistic demonstrations from AI red teams and security groups.
             </div>
           </v-card-text>
@@ -19,7 +19,7 @@
       <v-col>
         <v-row>
           <v-col>
-            <div class="text-center text-mediumNavy" style="font-size: 18px">
+            <div class="text-center" style="font-size: 18px">
               Ready to Learn More?
             </div>
           </v-col>
@@ -31,7 +31,8 @@
               rounded="xl"
               variant="outlined"
               :density="densityOnMobile"
-              :class="`text-none text-mediumNavy ${smAndUp ? 'text-body-1' : 'text-body-2'}`"
+              color="link"
+              :class="`text-none ${smAndUp ? 'text-body-1' : 'text-body-2'}`"
               :size="linkSizeOnMobile"
               :to="link.link"
               block
@@ -46,6 +47,8 @@
 
 <script setup>
 import { computed } from 'vue'
+import AtlasWordmark from '@/components/AtlasWordmark.vue'
+import AtlasSymbol from '@/components/AtlasSymbol.vue'
 import { useDisplay } from 'vuetify'
 
 const { smAndUp, mdAndUp } = useDisplay()
@@ -74,4 +77,14 @@ const quickLinks = [
 ]
 </script>
 
-<style scoped></style>
+<style scoped>
+.about-panel {
+  color: rgb(var(--v-theme-on-background));
+}
+
+.about-description {
+  color: rgb(var(--v-theme-on-background));
+  line-height: 1.75;
+  text-align: start;
+}
+</style>

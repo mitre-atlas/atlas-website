@@ -1,7 +1,7 @@
 {
   "name": "atlas-website",
   "type": "module",
-  "version": "5.4.1",
+  "version": "5.5.0",
   "private": true,
   "scripts": {
     "build": "run-p type-check \"build-only {@}\" --",
@@ -19,6 +19,8 @@
     "@mdit-vue/plugin-frontmatter": "^3.0.2",
     "@mdit-vue/plugin-toc": "^3.0.2",
     "@unhead/vue": "^3.1.0",
+    "@vue-flow/core": "^1.48.2",
+    "elkjs": "^0.12.0",
     "esbuild": "^0.28.0",
     "js-yaml": "^4.1.0",
     "jsonschema": "^1.4.1",

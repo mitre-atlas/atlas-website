@@ -1,59 +1,21 @@
 <template>
   <v-select
-    v-model="selected"
+    :model-value="modelValue"
     clearable
     chips
-    :label="`Filter by ${filterType === 'categories' ? 'category' : 'lifecycle phase'}`"
+    :label="label"
     :items="options"
     multiple
-    @update:modelValue="onDropdownChange"
-  >
-  </v-select>
+    hide-details
+    @update:model-value="$emit('update:modelValue', $event || [])"
+  />
 </template>
 
 <script setup>
-import { ref, computed, reactive } from 'vue'
-import { getDescriptions } from '@/assets/tools.js'
-
-const { categories, stages } = defineProps([
-  /**
-   * Array of categories
-   * @type {Array}
-   */
-  'categories',
-  /**
-   * Array of ML lifecycle stages
-   * @type {Array}
-   */
-  'stages',
-])
-const emit = defineEmits(['updateFilters'])
-
-const filterType = computed(() => {
-  if (categories) return 'categories'
-  return 'lifecycle-phases'
+defineProps({
+  modelValue: { type: Array, default: () => [] },
+  label: { type: String, required: true },
+  options: { type: Array, default: () => [] },
 })
-
-const options = reactive(categories ? categories : stages)
-
-const selected = ref([])
-
-function onDropdownChange() {
-  emit('updateFilters', filterType.value, selected.value)
-}
-
-const terms = ref([])
-
-fetchDescriptions()
-
-async function fetchDescriptions() {
-  try {
-    terms.value = await getDescriptions()
-    const termNames = terms.value.map((term) => term.name)
-    options.sort((a, b) => termNames.indexOf(a) - termNames.indexOf(b))
-  } catch (error) {
-    console.error('Failed to fetch descriptions:', error)
-    terms.value = []
-  }
-}
+defineEmits(['update:modelValue'])
 </script>

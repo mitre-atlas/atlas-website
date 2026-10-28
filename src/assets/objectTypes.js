@@ -23,6 +23,18 @@ const OBJECT_TYPE_INFO = {
     objectType: 'case-study',
     definitionKey: 'case_study',
   },
+  entities: {
+    title: 'Entity',
+    pluralTitle: 'Entities',
+    objectType: 'entity',
+    definitionKey: 'entity',
+  },
+  software: {
+    title: 'Software',
+    pluralTitle: 'Software',
+    objectType: 'software',
+    definitionKey: 'software',
+  },
   other: {
     title: 'General Contribution',
     pluralTitle: 'General Contributions',
@@ -51,7 +63,7 @@ const STORE_OBJECT_COLLECTION_KEYS = {
 }
 
 export const MATRIX_TYPE_KEYS = ['tactics', 'techniques', 'mitigations']
-export const DATA_ROUTE_TYPE_KEYS = [...MATRIX_TYPE_KEYS, 'studies']
+export const DATA_ROUTE_TYPE_KEYS = [...MATRIX_TYPE_KEYS, 'studies', 'entities', 'software']
 
 export function isDataRouteTypeKey(typeKey = '') {
   return DATA_ROUTE_TYPE_KEYS.includes(normalizeTypeKey(typeKey))
@@ -104,7 +116,11 @@ export function getObjectTypeRoutePlural(objectType = '') {
 }
 
 export function getObjectTypeOptions(includeOther = true) {
-  return Object.entries(OBJECT_TYPE_INFO)
-    .filter(([typeKey]) => includeOther || typeKey !== 'other')
-    .map(([value, { title }]) => ({ value, title }))
+  return (
+    Object.entries(OBJECT_TYPE_INFO)
+      // Contribution forms currently support the original object types only.
+      .filter(([typeKey]) => !['entities', 'software'].includes(typeKey))
+      .filter(([typeKey]) => includeOther || typeKey !== 'other')
+      .map(([value, { title }]) => ({ value, title }))
+  )
 }

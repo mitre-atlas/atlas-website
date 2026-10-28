@@ -5,6 +5,7 @@ import 'vuetify/styles'
 // Vuetify
 import { createVuetify } from 'vuetify'
 import { VBtn } from 'vuetify/components'
+import { getPreferredTheme } from './theme'
 
 // Default colors + mitre brand colors
 const mainTheme = {
@@ -13,6 +14,10 @@ const mainTheme = {
     header: '#424242',
     background: '#ffffff',
     surface: '#ffffff',
+    link: '#1976d2',
+    muted: '#526779',
+    contributionCard: '#2D4862',
+    'on-contributionCard': '#FFFFFF',
     primary: '#1BB0E6',
     primaryHover: '#11759A',
     secondary: '#4957b2',
@@ -36,6 +41,34 @@ const mainTheme = {
   },
 }
 
+const darkTheme = {
+  dark: true,
+  colors: {
+    ...mainTheme.colors,
+    background: '#101923',
+    surface: '#192633',
+    'on-background': '#E5EDF4',
+    'on-surface': '#E5EDF4',
+    link: '#87CEFA',
+    muted: '#ADBFCE',
+    contributionCard: '#203648',
+    'on-contributionCard': '#E5EDF4',
+    primaryHover: '#1687B0',
+    secondary: '#AAB4FF',
+    error: '#FF8A9A',
+    darkInfo: '#65CFF5',
+    blue: '#87CEFA',
+    mediumNavy: '#B8D8F0',
+    lightNavy: '#B0C9DF',
+    backgroundBlue: '#203648',
+    lightSilver: '#253544',
+    silver: '#536575',
+  },
+}
+
+const defaultTheme = getPreferredTheme()
+document.documentElement.style.colorScheme = defaultTheme === 'darkTheme' ? 'dark' : 'light'
+
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
   aliases: {
@@ -55,9 +88,10 @@ export default createVuetify({
     },
   },
   theme: {
-    defaultTheme: 'mainTheme',
+    defaultTheme,
     themes: {
       mainTheme,
+      darkTheme,
     },
   },
   display: {

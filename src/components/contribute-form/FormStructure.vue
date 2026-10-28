@@ -1518,7 +1518,7 @@ a {
 </style>
 <style>
 .contribution-list {
-  background-color: #fcfcfc;
+  background-color: rgb(var(--v-theme-surface));
   border: 1px solid rgb(var(--v-theme-info));
   border-radius: 4px;
   color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));

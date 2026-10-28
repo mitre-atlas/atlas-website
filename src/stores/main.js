@@ -3,8 +3,12 @@ import { defineStore } from 'pinia'
 import yaml from 'js-yaml'
 
 import { dataObjectToRoute } from '@/assets/dataHelpers.js'
+import { CONTEXT_RELATIONSHIP_TYPES, getRelationshipSections } from '@/assets/relationships.js'
 import { ATLAS_DATA_VERSION, assertApiModeVersionConfigured, isApiMode } from '@/config/env'
 import { collectUniqueArrayValues, getPathWithBase } from '@/assets/tools'
+import { createVersionNavigator } from '@/assets/versionNavigation.js'
+
+const versionNavigators = new WeakMap()
 
 /**
  * Keys that will not be considered as properties or references to other data objects
@@ -41,7 +45,24 @@ function isValidAtlasData(data) {
   if (!data || typeof data !== 'object') return false
   const matrixId = data?.matrix?.id
   const collectionId = data?.collection?.id
-  return typeof matrixId === 'string' && matrixId.length > 0 && typeof collectionId === 'string'
+  const validCollections = [
+    'tactics',
+    'techniques',
+    'mitigations',
+    'case-studies',
+    'entities',
+    'software',
+  ].every(
+    (key) =>
+      data[key] === undefined ||
+      (data[key] !== null && typeof data[key] === 'object' && !Array.isArray(data[key]))
+  )
+  return (
+    validCollections &&
+    typeof matrixId === 'string' &&
+    matrixId.length > 0 &&
+    typeof collectionId === 'string'
+  )
 }
 
 function looksLikeHtml(text) {
@@ -340,7 +361,9 @@ export const useMain = defineStore('main', {
     getDataObjectsReferencing: function (state) {
       return function (argObj) {
         const id = argObj.id
-        const incoming = state.data.relationshipIndex?.incomingByTargetId?.[id] || []
+        const incoming = (state.data.relationshipIndex?.incomingByTargetId?.[id] || []).filter(
+          (rel) => !CONTEXT_RELATIONSHIP_TYPES.has(rel['relationship-type'])
+        )
         const sourceIdSet = new Set(
           incoming.map((rel) => rel.source).filter((sourceId) => sourceId !== id)
         )
@@ -374,7 +397,15 @@ export const useMain = defineStore('main', {
               )
             }
           })
-          objects = objects.concat(subtechniques)
+          // A subtechnique may also directly achieve this tactic. Keep its first
+          // occurrence when merging direct and parent-derived associations.
+          const seenIds = new Set(objects.map((obj) => obj.id))
+          subtechniques.forEach((subtechnique) => {
+            if (!seenIds.has(subtechnique.id)) {
+              seenIds.add(subtechnique.id)
+              objects.push(subtechnique)
+            }
+          })
         }
 
         // Group by object type
@@ -404,6 +435,9 @@ export const useMain = defineStore('main', {
         return results
       }
     },
+
+    getRelationshipSections: (state) => (object) =>
+      getRelationshipSections(object, state.data.objectsById, state.data.relationshipIndex),
 
     /**
      * Returns an object of key/object-type to array of data objects related to this object
@@ -540,6 +574,19 @@ export const useMain = defineStore('main', {
     getCanonicalLatestVersion: (state) => ATLAS_DATA_VERSION || state.latestKnownVersion || '',
   },
   actions: {
+    async GET_ADJACENT_OBJECT_VERSIONS(object, currentVersion) {
+      if (!versionNavigators.has(this)) {
+        versionNavigators.set(
+          this,
+          createVersionNavigator({
+            apiMode: isApiMode(),
+            loadManifest: () => this.LOAD_MANIFEST(),
+            indexUrl: getPathWithBase('/atlas-object-availability.json'),
+          })
+        )
+      }
+      return versionNavigators.get(this).getAdjacentVersions(object, currentVersion)
+    },
     /**
      * Sets the data as loaded in from file
      * @param {object} payload - ATLAS.yaml data
@@ -704,6 +751,8 @@ export const useMain = defineStore('main', {
 
     // Convert all date strings in a JS object to JavaScript Date objects
     convertDatesToJS(data) {
+      // YAML can already contain Date objects, including start/end dates.
+      if (data instanceof Date) return data
       // The following field names are expected by the website to be dates
       const dateFieldNames = ['created-date', 'modified-date', 'date']
 
@@ -714,7 +763,7 @@ export const useMain = defineStore('main', {
         const newData = {}
         for (const key in data) {
           if (dateFieldNames.includes(key)) {
-            newData[key] = new Date(data[key])
+            newData[key] = data[key] == null || data[key] === '' ? data[key] : new Date(data[key])
           } else {
             newData[key] = this.convertDatesToJS(data[key])
           }
@@ -833,15 +882,25 @@ export const useMain = defineStore('main', {
         'techniques',
         'mitigations',
         'case-studies',
+        'entities',
+        'software',
       ])
 
       const tactics = Object.values(data.tactics || {})
       const techniques = Object.values(data.techniques || {})
       const mitigations = Object.values(data.mitigations || {})
       const caseStudies = Object.values(data['case-studies'] || {})
+      const entities = Object.values(data.entities || {})
+      const software = Object.values(data.software || {})
 
       const objectsById = {}
-      const allDataObjects = tactics.concat(techniques, mitigations, caseStudies)
+      const allDataObjects = tactics.concat(
+        techniques,
+        mitigations,
+        caseStudies,
+        entities,
+        software
+      )
       allDataObjects.forEach((obj) => {
         obj.route = dataObjectToRoute(obj, version)
         objectsById[obj.id] = obj
@@ -892,16 +951,30 @@ export const useMain = defineStore('main', {
           const steps = rels.employs
             .map((rel, index) => ({
               step: rel['step-id'] || `S${String(index).padStart(2, '0')}`,
-              leadsTo: rel['leads-to'] || [],
+              ...(Object.hasOwn(rel, 'leads-to') ? { leadsTo: rel['leads-to'] } : {}),
               tactic: rel.tactic,
               technique: rel.target,
               description: rel.description || '',
             }))
             .sort((a, b) => a.step.localeCompare(b.step))
-            .map(({ tactic, technique, description }) => ({ tactic, technique, description }))
 
           objectsById[sourceId].attack_chain = steps
           objectsById[sourceId].columnNames = ['description']
+        }
+
+        if (rels['reported-by'] && objectsById[sourceId]) {
+          objectsById[sourceId]['reported-by'] = rels['reported-by'].map((rel) => ({
+            entity: rel.target,
+            ...(rel.description ? { description: rel.description } : {}),
+          }))
+        }
+
+        if (rels['attributed-to'] && objectsById[sourceId]) {
+          objectsById[sourceId]['attributed-to'] = rels['attributed-to'].map((rel) => ({
+            entity: rel.target,
+            'activity-purpose': rel['activity-purpose'],
+            ...(rel.description ? { description: rel.description } : {}),
+          }))
         }
       })
 
@@ -983,6 +1056,7 @@ export const useMain = defineStore('main', {
         id: data.collection.id,
         name: data.collection.name,
         version: data.collection.version,
+        'format-version': data['format-version'],
         matrices: [
           {
             ...matrix,
@@ -996,6 +1070,8 @@ export const useMain = defineStore('main', {
           techniques: { [matrixId]: techniques },
           mitigations: { [matrixId]: mitigations },
           'case-studies': caseStudies,
+          entities,
+          software,
         },
         objectsById,
         relationshipIndex,

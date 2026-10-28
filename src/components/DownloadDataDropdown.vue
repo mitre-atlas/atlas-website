@@ -1,29 +1,15 @@
 <template>
-  <v-menu>
-    <template v-slot:activator="{ props }">
-      <v-btn color="inherit" v-bind="props" prepend-icon="mdi-download" append-icon="mdi-menu-down">
-        Download Data
-      </v-btn>
-    </template>
-    <v-list>
-      <v-list-item
-        v-for="(option, index) in options"
-        :key="index"
-        :value="index"
-        :title="option.title"
-        @click="option.function"
-      >
-        <template v-slot:prepend>
-          <v-icon :icon="option.icon" size="small" style="margin-right: -18px" />
-        </template>
-      </v-list-item>
-    </v-list>
-  </v-menu>
+  <CaseStudyActionDropdown title="Download Data" icon="mdi-download" :items="options" />
 </template>
 
 <script setup>
-import { downloadStudyFile } from '@/assets/tools.js'
+import { downloadStudyFile, downloadNavigatorLayer } from '@/assets/tools.js'
+import CaseStudyActionDropdown from './CaseStudyActionDropdown.vue'
 import { useMain } from '@/stores/main'
+import { formatCaseStudyParticipants } from '@/assets/caseStudyParticipants'
+import { computed } from 'vue'
+import { getLatestAttackFlowUrls } from '@/assets/attackFlow.js'
+import navigatorIcon from '@/assets/nav-layer-icon.png'
 
 const mainStore = useMain()
 
@@ -35,29 +21,40 @@ const { study } = defineProps([
   'study',
 ])
 
-const options = [
+const options = computed(() => [
   {
     title: 'PowerPoint (.pptx)',
     icon: 'mdi-file-powerpoint-box-outline',
-    function: () => downloadPPT(),
+    action: () => downloadPPT(),
   },
   {
     title: 'Raw data (.yaml)',
     icon: 'mdi-file',
-    function: () => downloadStudyFile({ study: study }, study.id),
+    action: () => downloadStudyFile({ study: study }, study.id),
   },
-]
+  {
+    title: 'Navigator Layer (.json)',
+    image: navigatorIcon,
+    action: () => downloadNavigatorLayer(study.id),
+  },
+  {
+    title: 'Attack Flow (.json)',
+    icon: 'mdi-vector-polyline',
+    href: getLatestAttackFlowUrls(study.id).downloadUrl,
+  },
+])
 
 async function downloadPPT() {
   const { makePPT } = await import('@/assets/powerpointFunctions.js')
-  for (const procedure of study.attack_chain) {
-    const technique = await mainStore.getDataObjectById(procedure.technique)
-    procedure.techniqueObject = technique
-  }
-  makePPT(study)
-  // delete techniqueObjects, which are only needed in makePPT
-  study.attack_chain.forEach((procedure) => {
-    delete procedure.techniqueObject
+  const sections = mainStore.getRelationshipSections(study)
+  makePPT({
+    ...study,
+    actor: formatCaseStudyParticipants(study, sections, 'actor'),
+    reporter: formatCaseStudyParticipants(study, sections, 'reporter'),
+    attack_chain: (study.attack_chain || []).map((procedure) => ({
+      ...procedure,
+      techniqueObject: mainStore.getDataObjectById(procedure.technique),
+    })),
   })
 }
 </script>

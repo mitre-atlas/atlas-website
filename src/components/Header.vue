@@ -1,5 +1,5 @@
 <template>
-  <v-app-bar dark clipped-left elevate-on-scroll color="navy">
+  <v-app-bar class="atlas-header" dark clipped-left elevate-on-scroll color="navy">
     <v-app-bar-nav-icon
       v-if="doesPageHaveSideNav"
       color="white"
@@ -7,78 +7,146 @@
       @click.prevent="toggle()"
     />
 
-    <div class="pa-2 pa-sm-3">
+    <div class="header-brand pa-2 pa-sm-3">
       <router-link :to="homeRoute" aria-label="MITRE ATLAS home">
-        <img
-          src="../assets/graphics/MITRE_ATLAS_light.svg"
-          class="header-logo"
-          alt="MITRE ATLAS"
-        />
+        <img src="../assets/graphics/MITRE_ATLAS_light.svg" class="header-logo" alt="MITRE ATLAS" />
       </router-link>
     </div>
 
-    <v-chip
-      v-if="showVersionIndicator"
-      size="small"
-      color="white"
-      variant="outlined"
-      class="d-none d-sm-flex mr-2"
-    >
-      Version: {{ activeVersion }}
-    </v-chip>
+    <v-menu v-if="showVersionBadge">
+      <template #activator="{ props }">
+        <v-btn
+          v-bind="props"
+          size="small"
+          color="white"
+          variant="outlined"
+          class="header-version mr-2"
+          :aria-label="`ATLAS version ${displayVersion}. Open version menu`"
+        >
+          v{{ displayVersion }}
+        </v-btn>
+      </template>
+      <v-list>
+        <v-list-subheader>Current version: v{{ displayVersion }}</v-list-subheader>
+        <v-list-item
+          :to="latestVersionRoute"
+          title="Latest version"
+          :subtitle="latestVersion ? `v${latestVersion}` : undefined"
+        />
+        <v-list-item :to="{ name: 'AtlasVersions' }" title="Version history" />
+      </v-list>
+    </v-menu>
 
     <v-spacer />
-    <template v-if="mdAndUp">
-      <v-toolbar-items v-for="(link, i) in linksModded" :key="i">
-        <v-menu v-if="link.isDropdown" close-on-click>
-          <template #activator="{ props }">
-            <v-btn v-bind="props" class="text-capitalize" variant="text">
-              {{ link.name }}
-              <v-icon right> mdi-menu-down </v-icon>
-            </v-btn>
-          </template>
-          <v-list class="hidden-sm-and-down">
-            <v-item-group theme="dark">
-              <v-list-item
-                v-for="(childLink, j) in link.links"
-                :key="j"
-                :to="childLink.to"
-                :href="childLink.href"
-                class="px-6 text-button text-capitalize"
-              >
-                {{ childLink.name }}
-              </v-list-item>
-            </v-item-group>
-          </v-list>
-        </v-menu>
-        <VAtlasBtnPrimary
-          v-else-if="link.name === 'Contribute'"
-          :to="link.to"
-          class="my-auto ml-3 mr-5"
-          stacked
+    <template v-if="inlineLinks.length">
+      <template v-for="link in inlineLinks" :key="link.name">
+        <AtlasSearch v-if="link.name === 'Tools' && navigationMode === 'full'" />
+        <v-menu
+          v-if="link.name === 'Tools' && navigationMode === 'searchCompact'"
+          v-model="searchMenuOpen"
+          :close-on-content-click="false"
+          location="bottom end"
         >
-          {{ link.name }}
-        </VAtlasBtnPrimary>
-        <v-btn v-else :to="link.to" class="text-capitalize" stacked>{{ link.name }}</v-btn>
-      </v-toolbar-items>
+          <template #activator="{ props }">
+            <v-btn v-bind="props" icon="mdi-magnify" aria-label="Search ATLAS" />
+          </template>
+          <v-sheet class="header-search-dropdown pa-3" rounded elevation="8">
+            <AtlasSearch v-if="searchMenuOpen" autofocus @navigate="searchMenuOpen = false" />
+          </v-sheet>
+        </v-menu>
+        <v-toolbar-items class="header-nav-items">
+          <v-divider
+            v-if="link.name === 'Tools'"
+            vertical
+            color="white"
+            :opacity="0.35"
+            class="mx-2 my-auto"
+            style="height: 24px; align-self: center"
+            aria-hidden="true"
+          />
+          <v-menu v-if="link.isDropdown" close-on-click>
+            <template #activator="{ props }">
+              <v-btn v-bind="props" class="header-nav-button text-capitalize" variant="text">
+                {{ link.name }}
+                <v-icon right> mdi-menu-down </v-icon>
+              </v-btn>
+            </template>
+            <v-list>
+              <v-item-group>
+                <v-list-item
+                  v-for="(childLink, j) in link.links"
+                  :key="j"
+                  :to="childLink.to"
+                  :href="childLink.href"
+                  class="px-6 text-button text-capitalize"
+                >
+                  {{ childLink.name }}
+                </v-list-item>
+              </v-item-group>
+            </v-list>
+          </v-menu>
+          <VAtlasBtnPrimary
+            v-else-if="link.name === 'Contribute'"
+            :to="link.to"
+            class="header-nav-button my-auto mx-2"
+            stacked
+          >
+            {{ link.name }}
+          </VAtlasBtnPrimary>
+          <v-btn v-else :to="link.to" class="header-nav-button text-capitalize" stacked>{{
+            link.name
+          }}</v-btn>
+        </v-toolbar-items>
+      </template>
     </template>
-    <v-toolbar-items v-if="smAndDown">
+    <v-menu
+      v-if="navigationMode === 'partial'"
+      v-model="searchMenuOpen"
+      :close-on-content-click="false"
+      location="bottom end"
+    >
+      <template #activator="{ props }">
+        <v-btn v-bind="props" icon="mdi-magnify" aria-label="Search ATLAS" />
+      </template>
+      <v-sheet class="header-search-dropdown pa-3" rounded elevation="8">
+        <AtlasSearch v-if="searchMenuOpen" autofocus @navigate="searchMenuOpen = false" />
+      </v-sheet>
+    </v-menu>
+    <v-toolbar-items v-if="overflowLinks.length" class="header-nav-items">
+      <v-divider
+        v-if="navigationMode === 'partial'"
+        vertical
+        color="white"
+        :opacity="0.35"
+        class="mx-2 my-auto"
+        style="height: 24px; align-self: center"
+        aria-hidden="true"
+      />
       <v-menu v-model="mobileMenuOpen" :close-on-content-click="false">
         <template #activator="{ props }">
-          <v-btn icon v-bind="props" aria-label="Open main navigation">
+          <v-btn
+            v-if="navigationMode === 'partial'"
+            v-bind="props"
+            class="header-nav-button text-capitalize"
+            aria-label="More navigation"
+            append-icon="mdi-chevron-down"
+          >
+            More
+          </v-btn>
+          <v-btn v-else icon v-bind="props" aria-label="Open main navigation">
             <v-icon>mdi-dots-vertical</v-icon>
           </v-btn>
         </template>
         <v-list>
-          <v-list-subheader v-if="showVersionIndicator" class="d-sm-none">
-            Version: {{ activeVersion }}
-          </v-list-subheader>
-          <template v-for="link in linksModded" :key="link.name">
-            <v-list-group
-              v-if="link.isDropdown"
-              :value="link.name"
-              class="mobile-nav-group"
+          <template v-for="(link, index) in overflowLinks" :key="link.name">
+            <div
+              v-if="navigationMode === 'compact' && link.name === 'Tools'"
+              class="compact-search px-2 py-2"
             >
+              <AtlasSearch @navigate="mobileMenuOpen = false" />
+            </div>
+            <v-divider v-if="link.name === 'Tools' && index > 0" class="my-2" aria-hidden="true" />
+            <v-list-group v-if="link.isDropdown" :value="link.name" class="mobile-nav-group">
               <template #activator="{ props }">
                 <v-list-item
                   v-bind="props"
@@ -97,11 +165,7 @@
               />
             </v-list-group>
             <div v-else-if="link.name === 'Contribute'" class="px-4 py-2">
-              <VAtlasBtnPrimary
-                :to="link.to"
-                block
-                @click="mobileMenuOpen = false"
-              >
+              <VAtlasBtnPrimary :to="link.to" block @click="mobileMenuOpen = false">
                 {{ link.name }}
               </VAtlasBtnPrimary>
             </div>
@@ -113,9 +177,24 @@
               @click="mobileMenuOpen = false"
             />
           </template>
+          <v-list-item
+            :prepend-icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+            :title="isDark ? 'Light mode' : 'Dark mode'"
+            :aria-label="themeToggleLabel"
+            @click="toggleTheme"
+          />
         </v-list>
       </v-menu>
     </v-toolbar-items>
+    <v-btn
+      v-if="navigationMode === 'full' || navigationMode === 'searchCompact'"
+      class="mx-1 flex-shrink-0"
+      :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+      :aria-label="themeToggleLabel"
+      :title="themeToggleLabel"
+      color="white"
+      @click="toggleTheme"
+    />
   </v-app-bar>
 </template>
 <script setup>
@@ -125,24 +204,50 @@
  */
 
 import { useMain } from '@/stores/main'
+import AtlasSearch from '@/components/AtlasSearch.vue'
 import { dataObjectToPluralTitle } from '@/assets/dataHelpers.js'
 import { getStoreObjectCollectionKey } from '@/assets/objectTypes.js'
 import { capitalize } from '@/assets/tools.js'
-import { useDisplay } from 'vuetify'
+import { useDisplay, useTheme } from 'vuetify'
+import { savePreferredTheme } from '@/plugins/theme'
 import { useRoute } from 'vue-router'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const route = useRoute()
 const mainStore = useMain()
-const { mdAndUp, smAndDown } = useDisplay() // Used for breakpoints
+const { width } = useDisplay()
 const mobileMenuOpen = ref(false)
+const searchMenuOpen = ref(false)
+const theme = useTheme()
+const isDark = computed(() => theme.global.current.value.dark)
+const themeToggleLabel = computed(() => `Switch to ${isDark.value ? 'light' : 'dark'} mode`)
+
+function toggleTheme() {
+  const dark = !isDark.value
+  theme.change(dark ? 'darkTheme' : 'mainTheme')
+  savePreferredTheme(dark)
+}
 
 const activeVersion = computed(() => mainStore.getActiveNavigationVersion)
+const latestVersion = computed(() => mainStore.getCanonicalLatestVersion)
+const displayVersion = computed(() => activeVersion.value || latestVersion.value)
+const showVersionBadge = computed(
+  () =>
+    Boolean(displayVersion.value) &&
+    (Boolean(route.params.version) ||
+      (Boolean(latestVersion.value) && displayVersion.value !== latestVersion.value))
+)
 
-const showVersionIndicator = computed(() => {
-  const section = route.meta?.section
-  const hideSections = new Set(['resources', 'contribute', 'tools'])
-  return Boolean(activeVersion.value) && !hideSections.has(section)
+const latestVersionRoute = computed(() => {
+  // Unversioned data routes load the latest release and clear the version preference.
+  if (route.params.version && route.meta?.section !== 'error') {
+    return {
+      path: route.path.replace(/^\/v\/[^/]+/, '') || '/',
+      query: route.query,
+      hash: route.hash,
+    }
+  }
+  return { name: 'Home' }
 })
 
 function withVersion(name, params = {}) {
@@ -185,10 +290,24 @@ const homeRoute = computed(() => {
  */
 const linksEnding = computed(() => [
   {
-    name: 'Case Studies',
-    to: withVersion(activeVersion.value ? 'VersionedDataObjectList' : 'DataObjectList', {
-      objectTypePlural: 'studies',
-    }),
+    name: 'Threat Intel',
+    isDropdown: true,
+    links: [
+      { name: 'Case Studies', objectTypePlural: 'studies' },
+      { name: 'Entities', objectTypePlural: 'entities' },
+      { name: 'Software', objectTypePlural: 'software' },
+    ]
+      .filter(
+        ({ objectTypePlural }) =>
+          objectTypePlural === 'studies' ||
+          mainStore.getDataObjectsByType(objectTypePlural).length > 0
+      )
+      .map(({ name, objectTypePlural }) => ({
+        name,
+        to: withVersion(activeVersion.value ? 'VersionedDataObjectList' : 'DataObjectList', {
+          objectTypePlural,
+        }),
+      })),
   },
   {
     name: 'Tools',
@@ -217,7 +336,7 @@ const linksEnding = computed(() => [
     isDropdown: true,
     links: [
       {
-        name: 'General information',
+        name: 'General Information',
         to: { name: 'GeneralInformation' },
       },
       {
@@ -255,9 +374,11 @@ const linksEnding = computed(() => [
 const linksModded = computed(() => {
   // Add data object links
   const dataKeys = mainStore.getDataObjectTypes
-  // Do not generate a route for case studies, which has its own defined templates
+  // Threat intelligence collections are listed in their own dropdown.
   const studiesCollectionKey = getStoreObjectCollectionKey('studies')
-  const dynamicDataKeys = dataKeys.filter((k) => k !== studiesCollectionKey)
+  const dynamicDataKeys = dataKeys.filter(
+    (k) => ![studiesCollectionKey, 'entities', 'software'].includes(k)
+  )
   const dataLinks = dynamicDataKeys.map((objectType) => {
     return {
       name: capitalize(dataObjectToPluralTitle(objectType)), // Plural version
@@ -267,7 +388,6 @@ const linksModded = computed(() => {
     }
   })
 
-  // Sandwich data links between beginning and end links
   return linksBeginning.value.concat(dataLinks).concat(linksEnding.value)
 })
 
@@ -282,16 +402,72 @@ const doesPageHaveSideNav = computed(() => {
   return false
 })
 
+// Reserve room for fixed branding and optional controls before showing more links.
+const navigationMode = computed(() => {
+  const sectionButtonWidth = doesPageHaveSideNav.value ? 48 : 0
+  const versionBadgeWidth = showVersionBadge.value ? 110 : 0
+  const themeToggleWidth = 56
+  const searchWidth = 200
+  if (width.value >= 1160 + sectionButtonWidth + versionBadgeWidth + themeToggleWidth + searchWidth)
+    return 'full'
+  if (width.value >= 1160 + sectionButtonWidth + versionBadgeWidth + themeToggleWidth + 48)
+    return 'searchCompact'
+  if (width.value >= 860 + sectionButtonWidth + versionBadgeWidth + 48) return 'partial'
+  return 'compact'
+})
+const secondaryLinkNames = new Set(['Tools', 'Resources', 'Contribute'])
+const inlineLinks = computed(() => {
+  if (navigationMode.value === 'full' || navigationMode.value === 'searchCompact')
+    return linksModded.value
+  if (navigationMode.value === 'partial')
+    return linksModded.value.filter((link) => !secondaryLinkNames.has(link.name))
+  return []
+})
+const overflowLinks = computed(() => {
+  if (navigationMode.value === 'full' || navigationMode.value === 'searchCompact') return []
+  if (navigationMode.value === 'partial')
+    return linksModded.value.filter((link) => secondaryLinkNames.has(link.name))
+  return linksModded.value
+})
+watch(navigationMode, () => {
+  mobileMenuOpen.value = false
+  searchMenuOpen.value = false
+})
+
 function toggle() {
   mainStore.TOGGLE_NAV_DRAWER()
 }
 </script>
 
 <style scoped>
+.header-brand {
+  flex: 0 0 auto;
+}
+.header-version {
+  flex: 0 0 auto;
+  text-transform: none;
+}
+.header-nav-items {
+  flex: 0 0 auto;
+}
+.header-nav-button {
+  padding-inline: 10px;
+}
+
+.header-search-dropdown {
+  width: 400px;
+  max-width: calc(100vw - 24px);
+}
+.compact-search {
+  width: 280px;
+  max-width: calc(100vw - 32px);
+}
+
 .header-logo {
   display: block;
   width: 150px;
-  max-width: 100%;
+  max-width: none;
+  height: auto;
 }
 
 .mobile-nav-group :deep(.v-list-group__items .mobile-nav-child) {
@@ -301,6 +477,16 @@ function toggle() {
 @media (min-width: 600px) {
   .header-logo {
     width: 200px;
+  }
+}
+
+@media (max-width: 399px) {
+  .header-logo {
+    width: 64px;
+  }
+  .atlas-header :deep(.v-btn--icon) {
+    width: 36px;
+    min-width: 36px;
   }
 }
 </style>

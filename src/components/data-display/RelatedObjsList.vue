@@ -24,7 +24,7 @@
           </v-list-item>
         </template>
         <v-list-item>
-          <ProcedureTimeline :study="study(d.id)" />
+          <ProcedureTimeline :study="study(d.id)" compact />
         </v-list-item>
       </v-list-group>
       <!-- Any other subset of items -->

@@ -137,6 +137,11 @@ const data = computed(() => {
   if (title.value === 'mitigations') {
     return mainStore.$state.data.objects.mitigations[matrixId]
   }
+  if (title.value === 'entities' || title.value === 'software') {
+    return [...mainStore.getDataObjectsByType(title.value)].sort((a, b) =>
+      a.name.localeCompare(b.name)
+    )
+  }
   return mainStore.$state.data.matrices
 })
 
@@ -236,6 +241,6 @@ watch([title, data], () => {
 }
 
 .link {
-  color: #1976d2 !important;
+  color: rgb(var(--v-theme-link)) !important;
 }
 </style>

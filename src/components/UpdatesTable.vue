@@ -1,7 +1,7 @@
 <template>
   <div :class="`${mdAndUp ? 'text-right' : 'text-left'} pr-10 pt-7 `" style="min-width: 150px">
     <div class="text-h6">All Updates</div>
-    <v-list>
+    <v-list bg-color="transparent">
       <v-list-item
         v-for="(update, i) in updates"
         :key="i"

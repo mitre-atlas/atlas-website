@@ -3,6 +3,7 @@ import MarkdownItAnchor from 'markdown-it-anchor'
 import { frontmatterPlugin } from '@mdit-vue/plugin-frontmatter'
 import { tocPlugin } from '@mdit-vue/plugin-toc'
 import type { App } from 'vue'
+import atlasExamples from './atlasExamples.js'
 
 // Initialize Markdown-it with settings and plugins
 const markdownit = new MarkdownIt({
@@ -20,6 +21,7 @@ const markdownit = new MarkdownIt({
   })
   .use(frontmatterPlugin)
   .use(tocPlugin, { level: [4, 5] })
+  .use(atlasExamples)
 
 // Adding new rendering rules to apply Vuetify styling
 // https://github.com/markdown-it/markdown-it/blob/master/docs/examples/renderer_rules.md#adding-new-rules

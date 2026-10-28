@@ -1,23 +1,24 @@
 <!-- Translated from https://github.com/mitre-attack/attack-website/blob/master/attack-theme/templates/macros/matrix.html#L155-L226 -->
 <template>
   <div>
-    <table class="matrix side">
+    <table class="matrix" :class="flat ? 'flat' : 'side'">
       <thead>
         <tr>
-          <td v-for="(tactic, i) in tactics" :key="tactic.id || i" class="tactic name">
+          <td v-for="(tactic, i) in displayedTactics" :key="tactic.id || i" class="tactic name">
             <router-link :to="tactic.route || `/tactics/${tactic.id}`">
-              {{ tactic.name.substr(0, tactic.name.length - tacticLastWord(tactic.name).length) }}
+              <template v-if="'attack-reference' in tactic"
+                >{{ splitMatrixName(tactic.name).prefix
+                }}<span class="matrix-name-ending"
+                  >{{ splitMatrixName(tactic.name).lastWord
+                  }}<span class="attack-and">&amp;</span></span
+                ></template
+              >
+              <template v-else>{{ tactic.name }}</template>
             </router-link>
-            <div style="white-space: nowrap">
-              <router-link :to="tactic.route || `/tactics/${tactic.id}`">
-                {{ tacticLastWord(tactic.name) }}
-              </router-link>
-              <span v-if="'attack-reference' in tactic" class="attack-and">&</span>
-            </div>
           </td>
         </tr>
         <tr>
-          <td v-for="(tactic, i) in tactics" :key="tactic.id || i" class="tactic count">
+          <td v-for="(tactic, i) in displayedTactics" :key="tactic.id || i" class="tactic count">
             {{
               tactic.techniques.length +
               ' ' +
@@ -28,13 +29,14 @@
       </thead>
       <tbody>
         <tr>
-          <td v-for="(tactic, i) in tactics" :key="tactic.id || i" class="tactic">
+          <td v-for="(tactic, i) in displayedTactics" :key="tactic.id || i" class="tactic">
             <table class="techniques-table">
               <tbody v-for="(technique, j) in tactic.techniques" :key="technique.id || j">
                 <attack-technique-row
                   :technique="technique"
-                  :expand-all="expandAll"
-                  :expand-all-revision="expandAllRevision"
+                  :expanded="isExpanded(tactic.id, technique.id)"
+                  :flat="flat"
+                  @toggle="$emit('toggle', tactic.id, technique.id)"
                 />
               </tbody>
             </table>
@@ -49,31 +51,30 @@
 /**
  * Attack style matrix that contains the ATLAS data. This matrix appears on the home page and the matrices page.
  */
-import { lastWord } from '@/assets/tools.js'
 import AttackTechniqueRow from '@/components/matrix/AttackTechniqueRow.vue'
+import { computed } from 'vue'
+import { getFlatMatrixTechniques, splitMatrixName } from '@/assets/matrixLayout.js'
 
-defineProps({
+const props = defineProps({
   /**
    * List of tactics to create columns for the matrix
    * @type {Object}
    */
-  tactics: Object,
-  /**
-   * When true, expands all subtechniques; when false, collapses them
-   * @type {Boolean}
-   */
-  expandAll: Boolean,
-  /**
-   * Increments when filters change so rows re-apply the current global expansion mode
-   * even when expandAll itself did not change.
-   * @type {Number}
-   */
-  expandAllRevision: Number,
+  tactics: { type: Array, default: () => [] },
+  flat: Boolean,
+  isExpanded: { type: Function, default: () => false },
 })
+defineEmits(['toggle'])
 
-const tacticLastWord = (tactic_name) => {
-  return lastWord(tactic_name)
-}
+const displayedTactics = computed(() =>
+  props.tactics.map((tactic) => {
+    const techniques = props.flat ? getFlatMatrixTechniques(tactic.techniques) : tactic.techniques
+    return {
+      ...tactic,
+      techniques,
+    }
+  })
+)
 </script>
 
 <style scoped src="@/assets/matrix.css"></style>

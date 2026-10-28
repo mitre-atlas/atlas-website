@@ -1,59 +1,33 @@
 <template>
-  <v-menu>
-    <template v-slot:activator="{ props }">
-      <v-btn color="inherit" v-bind="props" append-icon="mdi-menu-down">
-        <template v-slot:prepend>
-          <img width="35" height="35" class="mr-3 ml-0" src="@/assets/nav-layer-icon.png" />
-        </template>
-        Navigator Layer
-      </v-btn>
-    </template>
-    <v-list>
-      <v-list-item
-        v-for="(option, index) in options"
-        :key="index"
-        :value="index"
-        :title="option.title"
-        @click="option.function"
-      >
-        <template v-slot:prepend>
-          <v-icon :icon="option.icon" size="small" style="margin-right: -18px" />
-        </template>
-      </v-list-item>
-    </v-list>
-  </v-menu>
+  <CaseStudyActionDropdown title="Navigator Layer" :image="navigatorIcon" :items="options" />
 </template>
 
 <script setup>
+import { computed } from 'vue'
+import CaseStudyActionDropdown from './CaseStudyActionDropdown.vue'
+import navigatorIcon from '@/assets/nav-layer-icon.png'
 import {
-  downloadUrlAsFile,
+  downloadNavigatorLayer,
   constructNavigatorLayerUrl,
   constructNavigatorUrlToLayer,
 } from '@/assets/tools.js'
 
-const { study } = defineProps([
-  /**
-   * Data object type (e.g. tactics)
-   * @type {Object}
-   */
-  'study',
-])
-
-// URL to the JSON file of this study's layer
-const rawJsonURL = constructNavigatorLayerUrl(study.id)
-// URL to open the above layer in the Navigator
-const navigatorURL = constructNavigatorUrlToLayer(rawJsonURL)
-
-const options = [
+const props = defineProps({ study: { type: Object, required: true } })
+const options = computed(() => [
   {
     title: 'View on ATLAS Navigator',
     icon: 'mdi-open-in-new',
-    function: () => window.open(navigatorURL, '_blank'),
+    action: () =>
+      window.open(
+        constructNavigatorUrlToLayer(constructNavigatorLayerUrl(props.study.id)),
+        '_blank',
+        'noopener,noreferrer'
+      ),
   },
   {
-    title: 'Download as raw data (.json)',
-    icon: 'mdi-arrow-collapse-down',
-    function: () => downloadUrlAsFile(rawJsonURL, `${study.id}.json`),
+    title: 'Download Navigator Layer (.json)',
+    icon: 'mdi-download',
+    action: () => downloadNavigatorLayer(props.study.id),
   },
-]
+])
 </script>

@@ -1,251 +1,198 @@
 <template>
-  <div>
-    <PageSectionTitle :pageTitle="title" />
-    <p class="text-h5 my-5">Current {{ SHORT_NAME }} Version</p>
-    <v-chip
-      variant="flat"
-      prepend-icon="mdi-code-tags"
-      label
-      color="blue"
-      :text="`Website v${version}`"
-      class="mr-3"
-    />
-    <v-chip
-      variant="flat"
-      prepend-icon="mdi-database"
-      label
-      color="primary"
-      :text="`Data v${artifactVersion || 'N/A'}`"
-    />
-    <v-list-item
-      :title="getLatestUpdateDate()"
-      subtitle="View details and prior versions on the Updates page"
-      class="mt-5"
-      to="/resources/updates"
-    />
-    <v-list-item
-      title="ATLAS Versions"
-      subtitle="Browse available release versions and data files"
-      to="/resources/versions"
-    />
-    <p class="text-h5 mt-10">Accessing ATLAS Data</p>
-    <div class="px-4">
-      <v-list lines="two" v-model:opened="open">
-        <div v-for="item in items" :key="item.title">
-          <v-list-item
-            v-if="item.type === 'link'"
-            :title="item.title"
-            :subtitle="item.subtitle"
-            :href="item.url"
-            target="_blank"
-            rel="noreferrer"
-          ></v-list-item>
-
-          <v-list-group :value="item.groupValue" v-if="item.type === 'group'">
-            <template v-slot:activator="{ props }">
-              <v-list-item v-bind="props" :title="item.title" :subtitle="item.subtitle" />
-            </template>
-            <v-list v-for="(subitem, i) in item.subitems" :key="i">
-              <v-list-item v-if="subitem.type === 'subHeader'" class="text-grey">
-                <div v-html="subitem.subHeader" />
-              </v-list-item>
-              <v-list-item v-if="subitem.type === 'link'" class="ml-10">
-                <a :href="subitem.url" :download="subitem.downloadName || true">
-                  {{
-                    subitem.displayName || subitem.url.substring(subitem.url.lastIndexOf('/') + 1)
-                  }}
-                </a>
-              </v-list-item>
-            </v-list>
-          </v-list-group>
-        </div>
-      </v-list>
+  <div class="getting-started">
+    <PageSectionTitle pageTitle="General Information" />
+    <p>
+      ATLAS is a globally accessible, living knowledge base of adversary tactics and techniques
+      involving AI, including attacks against AI-enabled systems, abuse or manipulation of AI
+      capabilities, and harmful autonomous behavior materially enabled by AI. ATLAS is based on
+      empirical evidence from observations of real-world attacks as well as realistic demonstrations
+      from AI red teams and security groups.
+    </p>
+    <div class="d-flex flex-wrap align-center ga-3 mt-4">
+      <span class="font-weight-medium">New to AI security?</span>
+      <v-btn
+        :to="{ name: 'AiSecurity101' }"
+        variant="outlined"
+        prepend-icon="mdi-school"
+        class="text-none"
+        >AI Security 101</v-btn
+      >
+      <v-btn
+        :to="{ name: 'Glossary' }"
+        variant="outlined"
+        prepend-icon="mdi-book-open-variant"
+        class="text-none"
+        >Glossary</v-btn
+      >
     </div>
 
-    <p class="text-h5 mt-10">ATLAS GitHub Repositories</p>
-
-    <v-list lines="two">
-      <div v-for="(repos, repoCategory) in repositories" :key="repoCategory">
-        <div class="text-capitalize">
-          {{ repoCategory }}
-        </div>
+    <section aria-labelledby="use-atlas" class="mt-8">
+      <h2 id="use-atlas" class="text-h5 mb-4">Use ATLAS</h2>
+      <v-list>
         <v-list-item
-          v-for="repo in repos"
-          :key="repo.name"
-          :title="repo.name"
-          :href="repo.url"
-          target="_blank"
-        >
-          <v-list-item-subtitle>
-            <div v-html="md.render(repo.description)" />
-          </v-list-item-subtitle>
-        </v-list-item>
-      </div>
-    </v-list>
+          :to="matrixRoute"
+          title="Explore the threat matrix"
+          subtitle="Browse tactics and techniques across the AI attack lifecycle."
+        />
+        <v-list-item
+          to="/studies"
+          title="Learn from case studies"
+          subtitle="See how techniques have been used in incidents, demonstrations, and research."
+        />
+        <v-list-item
+          to="/mitigations"
+          title="Find mitigations"
+          subtitle="Explore defensive measures and the techniques they address."
+        />
+        <v-list-item
+          to="/navigator"
+          title="Use ATLAS Navigator"
+          subtitle="Visualize and annotate techniques in customizable matrix layers."
+        />
+        <v-list-item
+          to="/knowledge-graph"
+          title="Explore the knowledge graph"
+          subtitle="Investigate relationships between ATLAS objects."
+        />
+      </v-list>
+      <p class="mt-3">
+        Use <strong>Search ATLAS</strong> in the header to find objects by ID, name, or content. Put
+        a phrase in quotation marks to search for those words together.
+      </p>
+    </section>
 
-    <p class="text-h5 mt-10">Other ATLAS Resources</p>
-
-    <v-list lines="two">
-      <div v-for="site in otherSites" :key="site.name">
-        <v-list-item :title="site.name" :href="site.url" target="_blank" rel="noreferrer">
-          <v-list-item-subtitle>
-            <div v-html="md.render(site.description)" />
-          </v-list-item-subtitle>
-        </v-list-item>
+    <section aria-labelledby="get-data" class="mt-8">
+      <h2 id="get-data" class="text-h5 mb-4">Get the data</h2>
+      <p class="mb-4">
+        Downloads below target the latest ATLAS release, regardless of which version you were
+        browsing. For historical releases, visit
+        <router-link to="/resources/versions">Version History</router-link>.
+      </p>
+      <v-alert v-if="!latestVersion" type="info" variant="tonal" class="mb-4">
+        The latest release version is unavailable. Browse
+        <a :href="`${ATLAS_DATA_GITHUB_URL}/releases/latest`">the latest release on GitHub</a>
+        for downloads.
+      </v-alert>
+      <div v-for="group in downloadGroups" :key="group.title" class="mb-6">
+        <h3 class="text-h6">{{ group.title }}</h3>
+        <p class="mb-2">{{ group.description }}</p>
+        <v-list v-if="latestVersion" density="compact">
+          <v-list-item
+            v-for="file in group.files"
+            :key="file.filename"
+            :href="releaseAssetUrl(file.filename)"
+            :title="file.label"
+            :subtitle="file.filename"
+            prepend-icon="mdi-download"
+          />
+        </v-list>
       </div>
-    </v-list>
+    </section>
+
+    <section aria-labelledby="atlas-repositories" class="mt-8">
+      <h2 id="atlas-repositories" class="text-h5 mb-4">ATLAS GitHub repositories</h2>
+      <v-list>
+        <v-list-item
+          href="https://github.com/mitre-atlas/atlas-website"
+          title="ATLAS Website"
+          subtitle="Source code for the ATLAS website."
+        />
+        <v-list-item
+          :href="ATLAS_DATA_GITHUB_URL"
+          title="ATLAS Data"
+          subtitle="Editable source data, schemas, and tools for generating data exports."
+        />
+      </v-list>
+    </section>
+
+    <section aria-labelledby="contribute-cite" class="mt-8">
+      <h2 id="contribute-cite" class="text-h5 mb-4">Contribute and cite</h2>
+      <p>
+        Help improve ATLAS by sharing case studies, proposing techniques, or correcting existing
+        content. See <router-link to="/contribute">Contribute</router-link> for guidance.
+      </p>
+      <p class="mt-3">
+        When referencing ATLAS, include the release you used, the relevant object IDs, and your
+        access date. Link to a versioned page so readers can find the same content.
+      </p>
+      <p class="mt-3">Suggested citation format:</p>
+      <blockquote class="citation my-3 pa-4">
+        MITRE. ATLAS: Adversarial Threat Landscape for Artificial-Intelligence Systems. Release
+        [version]. https://atlas.mitre.org/v/[version]. Accessed [date].
+      </blockquote>
+      <p>See the <router-link to="/terms">Terms of Use</router-link> for licensing information.</p>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { ATLAS_DATA_GITHUB_URL, SHORT_NAME } from '@/config/env'
-import PageSectionTitle from '@//components/PageSectionTitle.vue'
-import { ref, inject, computed } from 'vue'
-import { version } from '/package.json'
+import { computed } from 'vue'
+import PageSectionTitle from '@/components/PageSectionTitle.vue'
+import { ATLAS_DATA_GITHUB_URL } from '@/config/env'
+import { constructReleaseArtifactUrl } from '@/assets/tools.js'
 import { useMain } from '@/stores/main'
-import { constructReleaseArtifactUrl, getLatestUpdateDate } from '@/assets/tools.js'
 
-const title = ref('General Information')
-
-const md = inject('markdownit')
-const mainStore = useMain()
-const artifactVersion = computed(() => {
-  return String(mainStore.getCanonicalLatestVersion || '').trim()
-})
+const store = useMain()
+const latestVersion = computed(() => String(store.getCanonicalLatestVersion || '').trim())
+// Unversioned navigation loads the latest data rather than retaining a historical release.
+const matrixRoute = computed(() =>
+  store.getFirstMatrixId ? `/matrices/${store.getFirstMatrixId}` : '/'
+)
 
 function releaseAssetUrl(filename) {
-  return constructReleaseArtifactUrl(filename, artifactVersion.value)
+  return constructReleaseArtifactUrl(filename, latestVersion.value)
 }
 
-const open = ref(['excelGroup'])
-
-const items = computed(() => [
+const downloadGroups = computed(() => [
   {
-    type: 'link',
-    title: 'As YAML',
-    subtitle: 'Source data files for editing and parsing',
-    url: ATLAS_DATA_GITHUB_URL,
+    title: 'YAML — source data',
+    description: 'The complete ATLAS dataset for parsing and integration with your own tools.',
+    files: [{ filename: `ATLAS-${latestVersion.value}.yaml`, label: 'Complete dataset' }],
   },
   {
-    type: 'group',
-    groupValue: 'stixGroup',
-    title: 'As STIX',
-    subtitle: 'STIX 2.1 (.json) files, either ATLAS standalone or ATLAS + ATT&CK Enterprise',
-    subitems: [
+    title: 'STIX 2.1 — threat intelligence integration',
+    description:
+      'Choose ATLAS alone or a bundle with ATT&CK Enterprise. Realized variants filter techniques to the realized maturity level.',
+    files: [
+      { filename: 'stix-atlas.json', label: 'ATLAS' },
+      { filename: 'stix-atlas-attack-enterprise.json', label: 'ATLAS + ATT&CK Enterprise' },
+      { filename: 'stix-atlas-realized.json', label: 'ATLAS — realized' },
       {
-        type: 'link',
-        url: releaseAssetUrl('stix-atlas.json'),
-        displayName: 'stix-atlas.json',
-        downloadName: 'stix-atlas.json',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('stix-atlas-attack-enterprise.json'),
-        displayName: 'stix-atlas-attack-enterprise.json',
-        downloadName: 'stix-atlas-attack-enterprise.json',
+        filename: 'stix-atlas-realized-attack-enterprise.json',
+        label: 'ATLAS + ATT&CK Enterprise — realized',
       },
     ],
   },
   {
-    type: 'group',
-    groupValue: 'excelGroup',
-    title: 'As Excel',
-    subtitle: 'Excel (.xslx) files, built from the ATLAS STIX data using ATT&CK tools',
-    subitems: [
-      {
-        type: 'subHeader',
-        subHeader:
-          'Click on a file below to download.' +
-          '<a href="https://github.com/mitre-atlas/atlas-navigator-data#export-to-excel" target="_blank">' +
-          '&nbsp;See this README for more information.</a>',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('excel-atlas-matrices.xlsx'),
-        displayName: 'atlas-matrices.xlsx',
-        downloadName: 'atlas-matrices.xlsx',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('excel-atlas-mitigations.xlsx'),
-        displayName: 'atlas-mitigations.xlsx',
-        downloadName: 'atlas-mitigations.xlsx',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('excel-atlas-tactics.xlsx'),
-        displayName: 'atlas-tactics.xlsx',
-        downloadName: 'atlas-tactics.xlsx',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('excel-atlas-techniques.xlsx'),
-        displayName: 'atlas-techniques.xlsx',
-        downloadName: 'atlas-techniques.xlsx',
-      },
-      {
-        type: 'link',
-        url: releaseAssetUrl('excel-atlas.xlsx'),
-        displayName: 'atlas.xlsx',
-        downloadName: 'atlas.xlsx',
-      },
+    title: 'Excel — spreadsheet analysis',
+    description: 'Download the combined workbook or individual workbooks for each content type.',
+    files: [
+      { filename: 'excel-atlas.xlsx', label: 'Combined workbook' },
+      { filename: 'excel-atlas-case-studies.xlsx', label: 'Case studies' },
+      { filename: 'excel-atlas-entities.xlsx', label: 'Entities' },
+      { filename: 'excel-atlas-software.xlsx', label: 'Software' },
+      { filename: 'excel-atlas-matrices.xlsx', label: 'Matrices' },
+      { filename: 'excel-atlas-mitigations.xlsx', label: 'Mitigations' },
+      { filename: 'excel-atlas-tactics.xlsx', label: 'Tactics' },
+      { filename: 'excel-atlas-techniques.xlsx', label: 'Techniques' },
     ],
   },
 ])
-
-const repositories = {
-  websites: [
-    {
-      name: 'ATLAS Website',
-      description: 'Static files for this atlas.mitre.org website.',
-      url: 'https://github.com/mitre-atlas/atlas-website',
-    },
-    {
-      name: 'ATLAS Navigator',
-      description: 'ATLAS Navigator web app - a fork of the MITRE ATT&CK&reg; Navigator.',
-      url: 'https://github.com/mitre-atlas/atlas-navigator/tree/atlas',
-    },
-  ],
-  data: [
-    {
-      name: 'ATLAS Data',
-      description:
-        'Source data for ATLAS tactics, techniques, and case studies, along with scripts and documentation.',
-      url: ATLAS_DATA_GITHUB_URL,
-    },
-    {
-      name: 'ATLAS Navigator Data',
-      description:
-        'Scripts and outputs for ATLAS data in STIX JSON and ATT&CK Navigator layer formats.',
-      url: 'https://github.com/mitre-atlas/atlas-navigator-data',
-    },
-  ],
-  tools: [
-    {
-      name: 'Almanac',
-      description:
-        '[CALDERA](https://caldera.mitre.org/) adversary emulation platform plugin for exploring ATLAS using the ATLAS Navigator - a fork of the ATT&CK [Compass](https://caldera.readthedocs.io/en/latest/Plugin-library.html#compass) plugin.',
-      url: 'https://github.com/mitre-atlas/almanac',
-    },
-    {
-      name: 'Arsenal',
-      description:
-        'The Arsenal plugin will help store and create adversarial TTPs defined in ATLAS to interface with [CALDERA](https://caldera.mitre.org/). ',
-      url: 'https://github.com/mitre-atlas/arsenal',
-    },
-  ],
-}
-
-const otherSites = [
-  {
-    name: 'AI Incident Sharing',
-    description: 'Submit & received anonymized community AI incident data',
-    url: 'https://ai-incidents.mitre.org',
-  },
-  {
-    name: 'AI Risk Database',
-    description: 'Explore AI supply chain risk with the AI Risk Database',
-    url: 'https://ai-risk.mitre.org',
-  },
-]
 </script>
+
+<style scoped>
+.getting-started p,
+.citation {
+  line-height: 1.7;
+}
+.citation {
+  border-inline-start: 3px solid rgb(var(--v-theme-primary));
+  background: rgb(var(--v-theme-surface));
+  overflow-wrap: anywhere;
+}
+.getting-started :deep(.v-list-item-subtitle) {
+  white-space: normal;
+  -webkit-line-clamp: unset;
+  overflow-wrap: anywhere;
+}
+</style>

@@ -4,7 +4,7 @@
       <v-icon icon="mdi-chevron-right" size="x-small" />
     </template>
     <template v-slot:title="{ item }">
-      <span :style="{ color: item.disabled ? 'black' : '#1976d2' }">{{ item.title }}</span>
+      <span :style="{ color: item.disabled ? 'rgb(var(--v-theme-on-surface))' : 'rgb(var(--v-theme-link))' }">{{ item.title }}</span>
     </template>
   </v-breadcrumbs>
 </template>
