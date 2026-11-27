@@ -46,6 +46,7 @@ import { useRoute } from 'vue-router'
 import { getAtlasTermDescription } from '@/config/atlasTermCatalog'
 import { formatCaseStudyIncidentDate } from '@/assets/tools.js'
 import { useMain } from '@/stores/main'
+import { orderSidebarFields } from '@/assets/sidebarFields.js'
 
 const { dataObject } = defineProps(['dataObject'])
 const route = useRoute()
@@ -180,7 +181,7 @@ const sidebarFields = computed(() => {
     }
   })
 
-  return ordered
+  return orderSidebarFields(ordered)
 })
 
 const sidebarVersionLink = computed(() => {

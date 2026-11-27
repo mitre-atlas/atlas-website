@@ -57,105 +57,14 @@ export function truncateText(value, max) {
   return text
 }
 
-export function getFirstParagraph(text) {
-  if (typeof text !== 'string') {
-    return ''
-  }
-
-  return text.trim().split(/\n\n+/)[0]?.trim() || ''
-}
+export { getFirstParagraph } from './tableDescriptions.js'
 
 export function getReferenceDisplayText(reference, max) {
   const text = reference?.title?.trim() || reference?.url?.trim() || 'Untitled reference'
   return truncateText(text, max)
 }
 
-function normalizeReferenceId(value) {
-  return String(value ?? '')
-    .trim()
-    .toLowerCase()
-}
-
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
-}
-
-/**
- * Converts custom inline citations in the form [[reference-id]] into numbered markdown links
- * and returns cited references in first-use order.
- *
- * Supports fallback numeric IDs, ex. [[1]] maps to references[0].
- *
- * @param {string} description
- * @param {Array<{id?: string, title?: string, url?: string}>} references
- * @returns {{ description: string, citedReferences: object[], orderedReferences: object[], missingReferenceIds: string[] }}
- */
-export function resolveDescriptionCitations(description, references = []) {
-  const text = typeof description === 'string' ? description : ''
-  const refs = Array.isArray(references) ? references : []
-
-  const refsById = new Map()
-  refs.forEach((reference, index) => {
-    const normalizedId = normalizeReferenceId(reference?.id)
-    if (normalizedId && !refsById.has(normalizedId)) {
-      refsById.set(normalizedId, { reference, index })
-    }
-  })
-
-  const citationNumberByReferenceIndex = new Map()
-  const citedReferences = []
-  const missingReferenceIds = new Set()
-
-  const output = text.replace(/\[\[([^\]]+)\]\]/g, (match, rawId) => {
-    const tokenId = normalizeReferenceId(rawId)
-    let resolved = refsById.get(tokenId)
-
-    if (!resolved && /^\d+$/.test(tokenId)) {
-      const index = Number(tokenId) - 1
-      if (index >= 0 && index < refs.length) {
-        resolved = { reference: refs[index], index }
-      }
-    }
-
-    if (!resolved) {
-      missingReferenceIds.add(String(rawId).trim())
-      return match
-    }
-
-    const refIndex = resolved.index
-    const reference = resolved.reference
-    if (!citationNumberByReferenceIndex.has(refIndex)) {
-      citationNumberByReferenceIndex.set(refIndex, citedReferences.length + 1)
-      citedReferences.push(reference)
-    }
-
-    const citationNumber = citationNumberByReferenceIndex.get(refIndex)
-    const url = typeof reference?.url === 'string' ? reference.url.trim() : ''
-
-    if (!url) {
-      return `<sup>[${citationNumber}]</sup>`
-    }
-
-    const escapedUrl = escapeHtml(url)
-    return `<sup><a href="${escapedUrl}" target="_blank" rel="noopener noreferrer">[${citationNumber}]</a></sup>`
-  })
-
-  const citedReferenceIndexes = new Set(citationNumberByReferenceIndex.keys())
-  const uncitedReferences = refs.filter((_, index) => !citedReferenceIndexes.has(index))
-  const orderedReferences = citedReferences.concat(uncitedReferences)
-
-  return {
-    description: output,
-    citedReferences,
-    orderedReferences,
-    missingReferenceIds: Array.from(missingReferenceIds),
-  }
-}
+export { resolveDescriptionCitations } from './citations.js'
 
 export function collectUniqueArrayValues(objs, key) {
   const set = new Set()

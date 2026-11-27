@@ -1,5 +1,16 @@
 # ATLAS Website Changelog
 
+## [5.6.0]() (2026-11-27)
+
+- Added aggregated procedure examples from sub-techniques to parent technique pages
+- Unified citation numbering across descriptions, relationship tables, and attack chains, with consolidated page references
+- Improved citation visibility and description readability in tables on mobile
+- Standardized activity-purpose icons and added explanatory tooltips
+- Updated the Entities table header to “Entity Type & Activity”
+- Standardized sidebar relationship counts, labels, ordering, and tooltips
+- Added support for the Hardware platform and renamed Enterprise to Cyber
+- Updated ATLAS data to [version 2026.11](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md#202611-2026-11-27)
+
 ## [5.5.0]() (2026-10-28)
 
 - Updated matrix styling

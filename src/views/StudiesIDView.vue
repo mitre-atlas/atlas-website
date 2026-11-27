@@ -33,23 +33,10 @@
 
     <RelationshipSections :object="study" />
 
-    <div v-if="orderedReferences.length > 0" class="ml-6">
-      <p class="text-h5 mt-10">References</p>
-      <div
-        v-for="(reference, index) in orderedReferences"
-        :key="reference.id || reference.url || index"
-        class="pl-3 mb-2"
-      >
-        <span>{{ index + 1 }}. </span>
-        <a v-if="reference.url" :href="reference.url" target="_blank" rel="noopener noreferrer">
-          {{ getReferenceDisplayText(reference) }}
-          <v-icon icon="mdi-open-in-new" size="small" />
-        </a>
-        <div v-else>
-          {{ getReferenceDisplayText(reference) }}
-        </div>
-      </div>
-    </div>
+    <PageReferences
+      :references="citationRegistry.orderedReferences"
+      :additional-references="citationRegistry.additionalReferences"
+    />
   </div>
   <div v-else>
     <!-- Display ErrorNotFound if ID is not found -->
@@ -63,7 +50,9 @@ import { useRoute } from 'vue-router'
 import { computed } from 'vue'
 import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
 import ErrorNotFoundView from './ErrorNotFoundView.vue'
-import { getReferenceDisplayText, resolveDescriptionCitations } from '@/assets/tools.js'
+import PageReferences from '@/components/data-display/PageReferences.vue'
+import { createCitationRegistry } from '@/assets/citations.js'
+import { providePageCitations } from '@/assets/pageCitations.js'
 import ProcedureTimeline from '@/components/ProcedureTimeline.vue'
 import DownloadDataDropdown from '@/components/DownloadDataDropdown.vue'
 import DataSidebar from '@/components/data-display/DataSidebar.vue'
@@ -99,15 +88,35 @@ const studyWithRelations = computed(() => {
   }
 })
 
+const citationRegistry = computed(() => {
+  const references = study.value?.references || []
+  const entries = [
+    { description: study.value?.description, references },
+    ...(study.value?.attack_chain || []).map((step) => ({
+      description: step.description,
+      references,
+    })),
+  ]
+  for (const section of mainStore.getRelationshipSections(study.value)) {
+    if (!section.showInBody || !section.showDescription) continue
+    entries.push(
+      ...section.rows.map((row) => ({
+        description: row.relationship.description,
+        references: row.references,
+      }))
+    )
+  }
+  return createCitationRegistry(entries, references)
+})
+providePageCitations(citationRegistry)
+
 const resolvedDescription = computed(() => {
   const description = study.value?.description || ''
   const references = study.value?.references || []
-  return resolveDescriptionCitations(description, references)
+  return citationRegistry.value.resolve(description, references)
 })
 
 const descriptionWithCitations = computed(() => resolvedDescription.value.description)
-
-const orderedReferences = computed(() => resolvedDescription.value.orderedReferences)
 
 const title = computed(() => study.value.name)
 useHead({

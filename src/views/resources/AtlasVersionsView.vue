@@ -40,13 +40,13 @@
           <td>
             <span class="font-weight-bold">v{{ entry.version }}</span>
             <v-chip
-              v-if="entry.legacyVersion"
+              v-if="entry.badgeVersion"
               size="x-small"
               color="blue-grey"
               variant="tonal"
               class="ml-2"
             >
-              v{{ entry.legacyVersion }}
+              v{{ entry.badgeVersion }}
             </v-chip>
           </td>
           <td>{{ entry.releaseDate }}</td>
@@ -72,8 +72,8 @@
         <v-card-item>
           <div class="d-flex align-center flex-wrap ga-2 mb-2">
             <div class="text-h6 font-weight-bold">v{{ entry.version }}</div>
-            <v-chip v-if="entry.legacyVersion" size="x-small" color="blue-grey" variant="tonal">
-              legacy {{ entry.legacyVersion }}
+            <v-chip v-if="entry.badgeVersion" size="x-small" color="blue-grey" variant="tonal">
+              v{{ entry.badgeVersion }}
             </v-chip>
           </div>
           <div class="text-body-2 mb-3">Published {{ entry.releaseDate }}</div>
@@ -181,6 +181,9 @@ const versionRows = computed(() => {
         releaseDateRaw,
         releaseDate,
         legacyVersion: String(legacyEntry?.['format-version'] || '').trim(),
+        badgeVersion: String(
+          legacyEntry?.['format-version'] || v6Entry?.['format-version'] || ''
+        ).trim(),
         releaseNotesLabel,
         releaseNotesUrl: hasReleaseNotes
           ? getPathWithBase(`/resources/updates/${releaseNotesLabel}`)

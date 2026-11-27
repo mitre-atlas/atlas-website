@@ -6,6 +6,7 @@
         <tr>
           <th scope="col">ID</th>
           <th scope="col">Source Name</th>
+          <th v-if="parentTechnique" scope="col">Subtechnique</th>
           <th scope="col">Description</th>
         </tr>
       </thead>
@@ -18,6 +19,15 @@
             <router-link :to="row.source.route">{{
               row.source.name || row.source.label || row.source.id
             }}</router-link>
+          </td>
+          <td v-if="parentTechnique" class="procedure-technique">
+            <router-link
+              v-if="row.technique.id !== parentTechnique.id"
+              :to="row.technique.route"
+            >
+              {{ row.technique.name }}
+            </router-link>
+            <span v-else>—</span>
           </td>
           <td class="procedure-description">
             <AtlasMarkdown v-if="row.description.trim()" :text="row.description" />
@@ -32,9 +42,14 @@
 <script setup>
 import { computed } from 'vue'
 import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
-import { resolveDescriptionCitations } from '@/assets/tools.js'
+import { usePageCitations } from '@/assets/pageCitations.js'
 
-const props = defineProps({ items: { type: Array, default: () => [] } })
+const resolveDescriptionCitations = usePageCitations()
+
+const props = defineProps({
+  items: { type: Array, default: () => [] },
+  parentTechnique: { type: Object, default: undefined },
+})
 const rows = computed(() =>
   props.items.map((row) => ({
     ...row,
@@ -58,6 +73,10 @@ const rows = computed(() =>
 }
 .procedure-description {
   min-width: 280px;
+  overflow-wrap: anywhere;
+}
+.procedure-technique {
+  min-width: 180px;
   overflow-wrap: anywhere;
 }
 .procedure-description :deep(p + p) {

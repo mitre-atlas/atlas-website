@@ -1,5 +1,5 @@
 <template>
-  <v-tooltip :text="purpose" location="top">
+  <v-tooltip :text="tooltipText" location="top" max-width="260">
     <template #activator="{ props }">
       <span
         v-bind="props"
@@ -16,8 +16,13 @@
 
 <script setup>
 import { computed } from 'vue'
+import { getAtlasTermDescription } from '@/config/atlasTermCatalog'
 
 const props = defineProps({ purpose: { type: String, required: true } })
+const tooltipText = computed(() => {
+  const description = getAtlasTermDescription('activity-purpose', props.purpose)
+  return description ? `${props.purpose}: ${description}` : props.purpose
+})
 const appearances = {
   'Adversarial Operation': { icon: 'mdi-sword-cross', color: '#B71C1C' },
   'Security Evaluation': { icon: 'mdi-shield-search', color: '#1565C0' },

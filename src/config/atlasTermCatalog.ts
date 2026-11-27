@@ -120,9 +120,14 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
           'The adversary is operating against AI components of the system that can autonomously plan, decide, and execute multi-step actions (often with memory, tool use, and workflow orchestration), targeting aspects such as agent logic, planning loops, tool integrations, and control policies.',
       },
       {
-        value: 'Enterprise',
+        value: 'Cyber',
         description:
-          'The adversary is operating against standard organizational IT components of the AI-enabled system (e.g., user endpoints, servers, networks, identity systems, business applications, and cloud/SaaS services) rather than AI-specific components.',
+          'The adversary is operating against the software, networks, and IT infrastructure of the AI-enabled system (e.g., user endpoints, servers, identity systems, business applications, and cloud/SaaS services) rather than AI-specific components.',
+      },
+      {
+        value: 'Hardware',
+        description:
+          'The adversary is operating against physical components of the AI-enabled system (e.g., processors, accelerators, memory, sensors, and other computing devices).',
       },
     ],
   },
@@ -286,18 +291,18 @@ export const ATLAS_TERM_CATALOG: Record<AtlasTermGroupKey, AtlasTermGroup> = {
     ],
   },
   'number-of-case-studies': {
-    label: 'Number of Case Studies',
-    description: 'Shows how many case studies employ this technique.',
+    label: 'Case Studies',
+    description: 'Number of Case Studies that employ this Technique.',
     values: [],
   },
   'number-of-mitigations': {
-    label: 'Number of Mitigations',
-    description: 'Shows how many mitigations mitigate this technique.',
+    label: 'Mitigations',
+    description: 'Number of Mitigations that mitigate this Technique.',
     values: [],
   },
   'number-of-techniques': {
-    label: 'Number of Techniques',
-    description: 'Shows how many techniques this mitigations mitigates.',
+    label: 'Techniques Mitigated',
+    description: 'Number of Techniques that this Mitigation mitigates.',
     values: [],
   },
 }

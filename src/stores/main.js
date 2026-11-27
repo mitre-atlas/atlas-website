@@ -914,6 +914,16 @@ export const useMain = defineStore('main', {
 
       // Build mappings from relationship graph
       techniques.forEach((technique) => {
+        // Historical releases used Enterprise for the Cyber platform.
+        if (Array.isArray(technique.platforms)) {
+          technique.platforms = [
+            ...new Set(
+              technique.platforms.map((platform) =>
+                platform === 'Enterprise' ? 'Cyber' : platform
+              )
+            ),
+          ]
+        }
         technique.tactics = []
       })
 

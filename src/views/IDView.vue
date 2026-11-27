@@ -12,21 +12,6 @@
         <v-list-item>
           <AtlasMarkdown :text="descriptionWithCitations" />
         </v-list-item>
-        <div v-if="orderedReferences.length > 0" class="ml-4 mt-6">
-          <p class="text-h5 mb-3">References</p>
-          <div
-            v-for="(reference, index) in orderedReferences"
-            :key="reference.id || reference.url || index"
-            class="mb-2"
-          >
-            <span>{{ index + 1 }}. </span>
-            <a v-if="reference.url" :href="reference.url" target="_blank" rel="noopener noreferrer">
-              {{ getReferenceDisplayText(reference) }}
-              <v-icon icon="mdi-open-in-new" size="small" />
-            </a>
-            <span v-else>{{ getReferenceDisplayText(reference) }}</span>
-          </div>
-        </div>
       </v-col>
 
       <v-col :cols="mdAndUp ? 3 : 12">
@@ -41,9 +26,10 @@
     <ProcedureExamplesTable
       v-if="dataObject['object-type'] === 'technique'"
       :items="procedureExamples"
+      :parent-technique="subtechniquesList.length ? dataObject : undefined"
     />
     <RelationshipSections v-else :object="dataObject" />
-    <div v-for="(entry, entryIndex) in orderedObjects" :key="entryIndex">
+    <div v-for="(entry, entryIndex) in displayObjects" :key="entryIndex">
       <DataSection
         v-for="(relatedObjs, objectType) in entry"
         :key="objectType"
@@ -52,6 +38,10 @@
         :parentObject="dataObject"
       />
     </div>
+    <PageReferences
+      :references="citationRegistry.orderedReferences"
+      :additional-references="citationRegistry.additionalReferences"
+    />
   </div>
   <div v-else>
     <!-- Display ErrorNotFound if ID is not found -->
@@ -68,14 +58,18 @@ import DataSection from '@/components/data-display/DataSection.vue'
 import RelationshipSections from '@/components/data-display/RelationshipSections.vue'
 import ProcedureExamplesTable from '@/components/data-display/ProcedureExamplesTable.vue'
 import AssociatedEntitiesTable from '@/components/data-display/AssociatedEntitiesTable.vue'
-import { getProcedureExamples } from '@/assets/procedureExamples.js'
+import { aggregateProcedureExamples } from '@/assets/procedureExamples.js'
 import DataSidebar from '@/components/data-display/DataSidebar.vue'
 import TechniqueSubtechniques from '@/components/data-display/TechniqueSubtechniques.vue'
 
 import PageSectionTitle from '@//components/PageSectionTitle.vue'
 import ErrorNotFoundView from './ErrorNotFoundView.vue'
 import { stringToSingular } from '@/assets/dataHelpers.js'
-import { getReferenceDisplayText, resolveDescriptionCitations } from '@/assets/tools.js'
+import PageReferences from '@/components/data-display/PageReferences.vue'
+import { createCitationRegistry } from '@/assets/citations.js'
+import { providePageCitations } from '@/assets/pageCitations.js'
+import { getAssociatedEntities } from '@/assets/associatedEntities.js'
+import { prepareTableDescription } from '@/assets/tableDescriptions.js'
 import { useDisplay } from 'vuetify'
 
 // mobile boolean for contitional rendering
@@ -134,12 +128,10 @@ const otherSubtechniquesList = computed(() => {
 const resolvedDescription = computed(() => {
   const description = dataObject.value?.description || ''
   const references = dataObject.value?.references || []
-  return resolveDescriptionCitations(description, references)
+  return citationRegistry.value.resolve(description, references)
 })
 
 const descriptionWithCitations = computed(() => resolvedDescription.value.description)
-
-const orderedReferences = computed(() => resolvedDescription.value.orderedReferences)
 
 const mappedMitigations = computed(() => {
   if (!relatedObjects.value?.mitigation || !dataObject.value) {
@@ -191,13 +183,18 @@ const mitigationTechniques = computed(() => {
 
 const procedureExamples = computed(() => {
   if (dataObject.value?.['object-type'] !== 'technique') return []
-  const studies = (relatedObjects.value['case-study'] || []).map((study) =>
-    mainStore.getDataObjectById(study.id)
-  )
-  return getProcedureExamples(
+  const techniques = [
     dataObject.value,
-    studies,
-    mainStore.getRelationshipSections(dataObject.value)
+    ...subtechniquesList.value.map((technique) => mainStore.getDataObjectById(technique.id)),
+  ].filter(Boolean)
+  return aggregateProcedureExamples(
+    techniques.map((technique) => ({
+      technique,
+      caseStudies: (mainStore.getRelatedDataObjects(technique)['case-study'] || []).map((study) =>
+        mainStore.getDataObjectById(study.id)
+      ),
+      sections: mainStore.getRelationshipSections(technique),
+    }))
   )
 })
 
@@ -247,6 +244,78 @@ const orderedObjects = computed(() => {
   })
   return orderedObjs
 })
+
+// These exact excerpts feed both InfoTable and the citation registry.
+const displayObjects = computed(() =>
+  orderedObjects.value.map((group) =>
+    Object.fromEntries(
+      Object.entries(group).map(([type, rows]) => {
+        if (
+          !Array.isArray(rows) ||
+          !rows[0]?.columnNames ||
+          rows[0]['object-type'] === 'case-study'
+        ) {
+          return [type, rows]
+        }
+        return [
+          type,
+          rows.map((row) =>
+            prepareTableDescription(
+              row,
+              mainStore.getDataObjectById,
+              row.descriptionReferences === undefined
+            )
+          ),
+        ]
+      })
+    )
+  )
+)
+
+const citationRegistry = computed(() => {
+  const object = dataObject.value
+  const references = object?.references || []
+  const entries = [{ description: object?.description, references }]
+  if (object?.['object-type'] === 'entity') {
+    entries.push(
+      ...getAssociatedEntities(object['associated-entities'] || []).map((entry) => ({
+        description: entry.description,
+        references,
+      }))
+    )
+  }
+  if (object?.['object-type'] === 'technique') {
+    entries.push(...procedureExamples.value)
+  } else {
+    for (const section of mainStore.getRelationshipSections(object)) {
+      if (!section.showInBody || !section.showDescription) continue
+      entries.push(
+        ...section.rows.map((row) => ({
+          description: row.relationship.description,
+          references: row.references,
+        }))
+      )
+    }
+  }
+  for (const group of displayObjects.value) {
+    for (const rows of Object.values(group)) {
+      if (
+        !Array.isArray(rows) ||
+        !rows[0]?.columnNames?.includes('description') ||
+        rows[0]['object-type'] === 'case-study'
+      )
+        continue
+      for (const row of rows) {
+        entries.push({
+          description: row.displayDescription,
+          references: row.descriptionReferences,
+        })
+      }
+    }
+  }
+  return createCitationRegistry(entries, references)
+})
+providePageCitations(citationRegistry)
 
 // Page title is the element name
 const title = computed(() => {

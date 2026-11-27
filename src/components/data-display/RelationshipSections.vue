@@ -8,7 +8,25 @@
           <th scope="col">Name</th>
           <th v-if="section.showSoftwareType" scope="col">Type</th>
           <th v-if="section.showPurpose" scope="col">
-            <abbr :title="getAtlasGroupDescription('activity-purpose')">Activity Purpose</abbr>
+            <span>
+              Activity Purpose
+              <v-tooltip
+                :text="getAtlasGroupDescription('activity-purpose')"
+                location="top"
+                max-width="260"
+              >
+                <template #activator="{ props }">
+                  <v-icon
+                    v-bind="props"
+                    icon="mdi-information-outline"
+                    size="small"
+                    class="ml-1"
+                    tabindex="0"
+                    aria-label="About Activity Purpose"
+                  />
+                </template>
+              </v-tooltip>
+            </span>
           </th>
           <th v-if="section.showDescription" scope="col">Description</th>
         </tr>
@@ -25,19 +43,10 @@
           </td>
           <td v-if="section.showSoftwareType">{{ row.object['software-type'] }}</td>
           <td v-if="section.showPurpose">
-            <span
-              v-if="
-                section.relationshipType === 'attributed-to' && row.relationship['activity-purpose']
-              "
-            >
+            <span v-if="row.relationship['activity-purpose']">
               <ActivityPurposeIcon :purpose="row.relationship['activity-purpose']" class="mr-2" />
               {{ row.relationship['activity-purpose'] }}
             </span>
-            <Tag
-              v-else-if="row.relationship['activity-purpose']"
-              :tags="[row.relationship['activity-purpose']]"
-              term-group="activity-purpose"
-            />
           </td>
           <td v-if="section.showDescription">
             <AtlasMarkdown :text="row.description" />
@@ -52,12 +61,12 @@
 import { computed } from 'vue'
 import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
 import { useMain } from '@/stores/main'
-import { resolveDescriptionCitations } from '@/assets/tools.js'
+import { usePageCitations } from '@/assets/pageCitations.js'
 import { getAtlasGroupDescription } from '@/config/atlasTermCatalog'
-import Tag from './Tag.vue'
 import ActivityPurposeIcon from './ActivityPurposeIcon.vue'
 
 const props = defineProps(['object'])
+const resolveDescriptionCitations = usePageCitations()
 const mainStore = useMain()
 const sections = computed(() =>
   mainStore

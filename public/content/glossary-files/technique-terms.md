@@ -22,7 +22,8 @@ The system an adversary is operating within.
 - **Predictive AI**: The adversary is operating against AI components of the system that analyze data to classify, score, rank, forecast, or recommend outcomes, targeting components such as features, models, training data, inference logic, and decision thresholds.
 - **Generative AI**: The is adversary operating against AI components of the system that generate new content (e.g., text, code, images, audio, video), targeting components such as prompts, model outputs, safety controls, retrieval context, and generation pipelines.
 - **Agentic AI**: The adversary is operating against AI components of the system that can autonomously plan, decide, and execute multi-step actions (often with memory, tool use, and workflow orchestration), targeting aspects such as agent logic, planning loops, tool integrations, and control policies.
-- **Enterprise**: The adversary is operating against standard organizational IT components of the AI-enabled system (e.g., user endpoints, servers, networks, identity systems, business applications, and cloud/SaaS services) rather than AI-specific components.
+- **Cyber**: The adversary is operating against the software, networks, and IT infrastructure of the AI-enabled system (e.g., user endpoints, servers, identity systems, business applications, and cloud/SaaS services) rather than AI-specific components.
+- **Hardware**: The adversary is operating against physical components of the AI-enabled system (e.g., processors, accelerators, memory, sensors, and other computing devices).
 
 Techniques are tagged with one or more platforms, which can help users identify which techniques are relevant to their system.
 

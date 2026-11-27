@@ -30,7 +30,11 @@
       <div v-if="resolvedDescription.citedReferences.length" class="step-references">
         <strong>Step references</strong>
         <ol>
-          <li v-for="(reference, index) in resolvedDescription.citedReferences" :key="index">
+          <li
+            v-for="(reference, index) in resolvedDescription.citedReferences"
+            :key="index"
+            :value="resolvedDescription.citedReferenceNumbers[index]"
+          >
             <a
               v-if="reference.url"
               :href="reference.url"
@@ -51,7 +55,10 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import AtlasMarkdown from '@/components/AtlasMarkdown.vue'
 import { useMain } from '@/stores/main'
-import { getReferenceDisplayText, resolveDescriptionCitations } from '@/assets/tools'
+import { getReferenceDisplayText } from '@/assets/tools'
+import { usePageCitations } from '@/assets/pageCitations.js'
+
+const resolveDescriptionCitations = usePageCitations()
 
 const props = defineProps({
   step: { type: Object, required: true },

@@ -24,7 +24,9 @@
 <script setup>
 import { computed, inject } from 'vue'
 import { getAssociatedEntities } from '@/assets/associatedEntities.js'
-import { resolveDescriptionCitations } from '@/assets/tools.js'
+import { usePageCitations } from '@/assets/pageCitations.js'
+
+const resolveDescriptionCitations = usePageCitations()
 
 const props = defineProps({
   items: { type: Array, default: () => [] },

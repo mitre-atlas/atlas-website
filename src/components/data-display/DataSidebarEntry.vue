@@ -78,6 +78,7 @@ import { capitalizeSidebar } from '@/assets/tools.js'
 import Tag from '@/components/data-display/Tag.vue'
 import AssociatedEntities from './AssociatedEntities.vue'
 import { getAssociatedEntities } from '@/assets/associatedEntities.js'
+import { getSidebarCountDescription, isSidebarCount } from '@/assets/sidebarFields.js'
 
 import {
   dataObjectToPluralTitle,
@@ -107,8 +108,7 @@ const { objectType, relatedObjs } = defineProps([
   'references',
 ])
 
-// Threshold for how many individual values to display before summarizing counts
-const maxNumDisplay = 6
+const isCount = computed(() => isSidebarCount(String(objectType), relatedObjs))
 const isAssociatedEntities = computed(
   () => objectType === 'associated-entities' && getAssociatedEntities(relatedObjs).length > 0
 )
@@ -135,9 +135,7 @@ const isVisible = computed(() => {
  */
 const doShowDataObjLinks = computed(() => {
   // Display items if the number of data objects fall below the defined threshold
-  return (
-    isThisObjectArray.value && Array.isArray(relatedObjs) && relatedObjs.length <= maxNumDisplay
-  )
+  return isThisObjectArray.value && !isCount.value
 })
 
 /**
@@ -145,6 +143,11 @@ const doShowDataObjLinks = computed(() => {
  * @type {String}
  */
 const key = computed(() => {
+  if (objectType === 'number-of-entities-using-this-technique') return 'Entities'
+  if (objectType === 'number-of-software-implementing-this-technique') return 'Software'
+  if (objectType === 'number-of-entities-using-this-software') return 'Entities'
+  if (objectType === 'number-of-case-studies-using-this-software') return 'Case Studies'
+
   // Header
   const plural = dataObjectToPluralTitle(objectType)
   const pluralTitle = capitalizeSidebar(plural, ' ')
@@ -152,7 +155,7 @@ const key = computed(() => {
   if (isThisObjectArray.value && !doShowDataObjLinks.value) {
     // Summarize count
 
-    return `Number of ${pluralTitle}`
+    return pluralTitle
   } else if (isThisObjectArray.value && Array.isArray(relatedObjs) && relatedObjs.length > 1) {
     // Multiple data objects
     return pluralTitle
@@ -166,10 +169,17 @@ const key = computed(() => {
   }
 
   // Capitalize the space-separated title, no auto-pluralization
-  return capitalizeSidebar(objectType, '-')
+  const labelKey = isCount.value ? String(objectType).replace(/^number-of-/, '') : objectType
+  return capitalizeSidebar(labelKey, '-')
 })
 
 const tooltipText = computed(() => {
+  if (isCount.value) {
+    return (
+      getAtlasGroupDescription(String(objectType)) ||
+      getSidebarCountDescription(String(objectType))
+    )
+  }
   return getAtlasGroupDescription(String(objectType))
 })
 

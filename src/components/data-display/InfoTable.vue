@@ -58,6 +58,27 @@
         </span>
         <v-icon v-if="isSorted(column)" :icon="getSortIcon(column)"></v-icon>
       </template>
+      <template #[`header.entity-type`]="{ column }">
+        <span>
+          {{ column.title }}
+          <v-tooltip
+            text="Entity classification and associated activity. Icons indicate activity purposes, Case Study reporting, and Software use. Hover over each icon for details."
+            location="top"
+            max-width="320"
+          >
+            <template #activator="{ props }">
+              <v-icon
+                v-bind="props"
+                icon="mdi-information-outline"
+                size="small"
+                tabindex="0"
+                aria-label="About Entity Type and Activity"
+                class="ml-1"
+              />
+            </template>
+          </v-tooltip>
+        </span>
+      </template>
       <template #[`item.id`]="{ item, value }">
         <router-link :to="item.route">
           {{ value }}
@@ -120,7 +141,11 @@
           :tags="value"
           term-group="software-categories"
         />
-        <div v-else-if="typeof value === 'string'" v-html="renderCell(value, item, col)" />
+        <div
+          v-else-if="typeof value === 'string'"
+          :class="{ 'description-cell': col === 'description' }"
+          v-html="renderCell(value, item, col)"
+        />
         <span v-else-if="Array.isArray(value)">{{ value.join(', ') }}</span>
         <div v-else-if="value && typeof value === 'object'">
           <router-link :to="value.route">
@@ -145,11 +170,18 @@ import AssociatedEntities from './AssociatedEntities.vue'
 import ActivityPurposeIcon from './ActivityPurposeIcon.vue'
 import { filterAssociatedEntities } from '@/assets/associatedEntities.js'
 import { useRoute } from 'vue-router'
-import { capitalize, getFirstParagraph } from '@/assets/tools.js'
+import { capitalize } from '@/assets/tools.js'
 import { isDataRouteTypeKey } from '@/assets/objectTypes.js'
 import { useDisplay } from 'vuetify'
 import { useMain } from '@/stores/main'
-import { resolveTableDescription, truncateTableText } from '@/assets/tableDescriptions.js'
+import {
+  prepareTableDescription,
+  resolveTableDescription,
+  truncateTableText,
+} from '@/assets/tableDescriptions.js'
+import { usePageCitations } from '@/assets/pageCitations.js'
+
+const resolveCitations = usePageCitations()
 import { filterTableItems, getTableFilters } from '@/assets/tableFilters.js'
 import { ATLAS_TERM_CATALOG } from '@/config/atlasTermCatalog'
 
@@ -211,19 +243,17 @@ const displayItems = computed(() => {
     return []
   }
 
-  if (!shouldUseFirstParagraphDescriptions.value) {
-    return items
-  }
-
   return items.map((item) => {
     if (typeof item.description !== 'string') {
       return item
     }
 
-    return {
-      ...item,
-      description: getFirstParagraph(item.description),
-    }
+    const prepared = prepareTableDescription(
+      item,
+      mainStore.getDataObjectById,
+      shouldUseFirstParagraphDescriptions.value
+    )
+    return { ...prepared, description: prepared.displayDescription }
   })
 })
 
@@ -259,7 +289,10 @@ const headers = computed(() => {
   const col3 = customTableCol.value.map((columnName) => {
     return {
       value: columnName,
-      title: columnName.split('-').map(capitalize).join(' '),
+      title:
+        columnName === 'entity-type'
+          ? 'Entity Type & Activity'
+          : columnName.split('-').map(capitalize).join(' '),
       sortable: false,
     }
   })
@@ -322,13 +355,23 @@ function renderCell(value, item, column) {
   const maxLength = mdAndUp.value ? Infinity : 150
   const text =
     column === 'description'
-      ? resolveTableDescription(value, item, mainStore.getDataObjectById, maxLength).description
+      ? resolveTableDescription(
+          value,
+          item,
+          mainStore.getDataObjectById,
+          Infinity,
+          resolveCitations
+        ).description
       : truncateTableText(value, maxLength)
   return md.render(text)
 }
 </script>
 
 <style scoped>
+.description-cell {
+  overflow-wrap: anywhere;
+}
+
 .table-control {
   min-width: min(220px, 100%);
 }
