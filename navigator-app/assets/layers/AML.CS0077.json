@@ -1,0 +1,84 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0077"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.11"
+        }
+    ],
+    "name": "Breaking SafetyCore: On-Device Model Extraction and Adversarial Evasion",
+    "description": "[Skyld](/entities/AML.E0028) researchers extracted Google SafetyCore's on-device image classifier and used it to develop adversarial images that caused misclassification. Google SafetyCore is an Android system service that performs on-device detection of sensitive image content.\n\nThe exercise used a Google Pixel 6 running Android 15 with SafetyCore version 1.0.757930370. In the tested configuration, Google Messages used SafetyCore to identify images containing nudity and apply blurring and warnings. The researchers targeted this filtering behavior by recovering the deployed TensorFlow Lite classifier from the device, obtaining white-box access to its architecture, parameters, inputs, and outputs. They then converted and dequantized the model into a differentiable PyTorch proxy, analyzed its ResNet-like architecture and multi-label classification behavior, and inferred a suitable loss function for attack generation.\n\nUsing Projected Gradient Descent, the researchers crafted small adversarial perturbations that altered SafetyCore's classifications. These perturbations could produce false positives, causing benign images to be blurred, or false negatives, allowing explicit images to bypass blurring. Since the same model is distributed across devices, adversarial inputs developed and validated offline against an extracted model could potentially be reused against other installations running the same model version.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0007",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0035",
+            "showSubtechniques": false,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0044",
+            "showSubtechniques": false,
+            "tactic": "ai-model-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0014",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0013",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0146",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0043.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0043",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation"
+        },
+        {
+            "techniqueID": "AML.T0042",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0015",
+            "showSubtechniques": false,
+            "tactic": "defense-evasion",
+            "color": "#C8E6C9"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

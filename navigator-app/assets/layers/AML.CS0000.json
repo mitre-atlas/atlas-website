@@ -11,11 +11,11 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.10"
+            "value": "2026.11"
         }
     ],
     "name": "Evasion of Deep Learning Detector for Malware C&C Traffic",
-    "description": "The Palo Alto Networks Security AI research team tested a deep learning model for malware command and control (C&C) traffic detection in HTTP traffic.\nBased on the publicly available [paper by Le et al.](https://arxiv.org/abs/1802.03162), we built a model that was trained on a similar dataset as our production model and had similar performance.\nThen we crafted adversarial samples, queried the model, and adjusted the adversarial sample accordingly until the model was evaded.",
+    "description": "The Palo Alto Networks Security AI research team tested a deep learning model for malware command and control (C&C) traffic detection in HTTP traffic. They built a model that was trained on a similar dataset as our production model and had similar performance. Then, they crafted adversarial samples, queried the model, and adjusted the adversarial sample accordingly until the model was evaded.",
     "techniques": [
         {
             "techniqueID": "AML.T0000.001",

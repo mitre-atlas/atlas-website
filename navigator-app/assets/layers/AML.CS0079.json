@@ -1,0 +1,63 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0079"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.11"
+        }
+    ],
+    "name": "GPUHammer: Rowhammer-Based Bit-Flip Attacks",
+    "description": "University of Toronto researchers demonstrated GPUHammer, a Rowhammer attack that repeatedly accessed GPU memory to induce bit flips in model weights, degrading inference accuracy.\n\nThe attack ran user-level CUDA code through the normal NVIDIA driver on an RTX A6000 GPU with error-correcting code (ECC) disabled. Researchers used RAPIDS Memory Manager and a custom PyTorch allocator to place weights at vulnerable memory locations. This controlled setup did not establish equivalent placement against an independently configured victim.\n\nResearchers evaluated five FP16 image classification models on the ILSVRC2012 validation dataset, varying weight placement across 50 attempts per model. Reported results represented the greatest degradation for each tested bit-flip location, including a single bit flip that reduced ResNet50 accuracy from 80.26% to 0.08%.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0008.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0150",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0151",
+            "showSubtechniques": false,
+            "tactic": "impact",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0031",
+            "showSubtechniques": false,
+            "tactic": "impact",
+            "color": "#C8E6C9"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

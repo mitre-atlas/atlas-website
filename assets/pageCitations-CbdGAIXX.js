@@ -1,0 +1,1 @@
+import{O as e,U as t}from"./runtime-core.esm-bundler-GjnSkHhT.js";import{S as n}from"./main-D3oXcTk5.js";var r=Symbol(`pageCitations`);function i(e){t(r,e)}function a(){let t=e(r,null);return(e,r)=>t?t.value.resolve(e,r):n(e,r)}export{a as n,i as t};

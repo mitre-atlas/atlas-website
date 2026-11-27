@@ -11,11 +11,11 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.10"
+            "value": "2026.11"
         }
     ],
     "name": "Microsoft Azure Service Disruption",
-    "description": "The Microsoft AI Red Team performed a red team exercise on an internal Azure service with the intention of disrupting its service. This operation had a combination of traditional ATT&CK enterprise techniques such as finding valid account, and exfiltrating data -- all interleaved with adversarial ML specific steps such as offline and online evasion examples.",
+    "description": "The Microsoft AI Red Team performed a red team exercise on an internal Azure service with the intention of disrupting its service. This operation had a combination of traditional ATT&CK enterprise techniques such as finding a valid account and exfiltrating data -- all interleaved with adversarial ML specific steps such as offline and online evasion examples.",
     "techniques": [
         {
             "techniqueID": "AML.T0000",

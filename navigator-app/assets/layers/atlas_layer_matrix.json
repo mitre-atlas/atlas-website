@@ -7,7 +7,7 @@
     "metadata": [
         {
             "name": "atlas_data_version",
-            "value": "2026.10"
+            "value": "2026.11"
         }
     ],
     "name": "ATLAS Matrix",
@@ -302,6 +302,10 @@
             "color": "#C8E6C9"
         },
         {
+            "techniqueID": "AML.T0017.004",
+            "color": "#C8E6C9"
+        },
+        {
             "techniqueID": "AML.T0018",
             "showSubtechniques": true,
             "tactic": "ai-attack-adaptation",
@@ -319,10 +323,6 @@
         },
         {
             "techniqueID": "AML.T0018.001",
-            "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0018.002",
             "color": "#C8E6C9"
         },
         {
@@ -631,6 +631,18 @@
         },
         {
             "techniqueID": "AML.T0067.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0067.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0067.002",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0067.003",
             "color": "#C8E6C9"
         },
         {
@@ -1231,6 +1243,96 @@
             "techniqueID": "AML.T0145",
             "showSubtechniques": true,
             "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0146",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147",
+            "showSubtechniques": true,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147.002",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0148",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0148",
+            "showSubtechniques": true,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0149",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0149",
+            "showSubtechniques": true,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0150",
+            "showSubtechniques": true,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0150",
+            "showSubtechniques": true,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0151",
+            "showSubtechniques": true,
+            "tactic": "impact",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0151",
+            "showSubtechniques": true,
+            "tactic": "privilege-escalation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0152",
+            "showSubtechniques": true,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0153",
+            "showSubtechniques": true,
+            "tactic": "collection",
             "color": "#C8E6C9"
         }
     ],

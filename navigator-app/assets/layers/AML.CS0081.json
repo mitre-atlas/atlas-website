@@ -1,0 +1,66 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0081"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.11"
+        }
+    ],
+    "name": "LeftoverLocals: Reconstructing LLM Responses from Residual GPU Memory",
+    "description": "Trail of Bits researchers demonstrated LeftoverLocals, a vulnerability that exposed data remaining in GPU local memory to another process using the same GPU. A co-resident listener recovered intermediate model data and used it to reconstruct responses from another user's interactive LLM session.[[leftoverlocals]][[cve]]\n\nThe attack required permission to execute GPU compute code on an affected device, typically without elevated privileges. The demonstration used WizardLM-7B through llama.cpp on an AMD Radeon RX 7900 XT. Researchers modified the victim's matrix-vector multiplication implementation to cache the required intermediate values in local memory, simplifying response reconstruction.\n\nThe listener copied residual local-memory values into attacker-accessible memory. Exposed weights supported model identification, allowing the researchers to obtain the corresponding public model. They then recovered the input to its output layer and repeated the final computation to reconstruct generated text.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0017.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0153",
+            "showSubtechniques": false,
+            "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0014",
+            "showSubtechniques": false,
+            "tactic": "discovery",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0002.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0002",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0048.003",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0048",
+            "showSubtechniques": true,
+            "tactic": "impact"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

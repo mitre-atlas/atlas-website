@@ -1,0 +1,84 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0084"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.11"
+        }
+    ],
+    "name": "AI-Driven ARTEX Attack Targeting South Korean Financial Organizations",
+    "description": "An adversary later designated as [TAG-217](/entities/AML.E0047) used [ARTEX](/software/AML.S0038), an open-source, Chinese-language agentic penetration testing  tool, alongside [Claude Code](/software/AML.S0022) during a campaign against South Korean financial institutions that resulted in data theft.\n\nARTEX agents autonomously identified and probed peripheral public-facing applications at the target financial institutions. They exploited vulnerabilities including SQL injection and authentication bypass to obtain unauthorized access. TAG-217 used multiple language models across its ARTEX and Claude Code workflows, including DeepSeek v4.1-flash, GLM-5.3, and Grok 4.6. Services reported as breached included a loan progress inquiry service and an employee mobile work-support system. \n\nThe campaign exposed personal and financial information belonging to tens of thousands of individuals, including full names, phone numbers, annual income figures, and loan limits. TAG-217 used Claude Code sessions to seek advice on selling the stolen information and locating Korean-language Telegram data-sales channels.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0016.004",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0016",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0008.005",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0008",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0079",
+            "showSubtechniques": false,
+            "tactic": "resource-development",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0116",
+            "showSubtechniques": false,
+            "tactic": "reconnaissance",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0117",
+            "showSubtechniques": false,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0049",
+            "showSubtechniques": false,
+            "tactic": "initial-access",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0025",
+            "showSubtechniques": false,
+            "tactic": "exfiltration",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0048.003",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0048",
+            "showSubtechniques": true,
+            "tactic": "impact"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}

@@ -1,0 +1,1 @@
+var e=`/assets/2026-11-CzDzILav.md`;export{e as default};

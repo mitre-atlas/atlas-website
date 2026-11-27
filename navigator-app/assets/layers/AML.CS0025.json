@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.10"
+            "value": "2026.11"
         }
     ],
     "name": "Web-Scale Data Poisoning: Split-View Attack",
@@ -55,6 +55,15 @@
             "showSubtechniques": false,
             "tactic": "impact",
             "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147",
+            "showSubtechniques": true,
+            "tactic": "persistence"
         },
         {
             "techniqueID": "AML.T0031",

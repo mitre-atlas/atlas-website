@@ -1,0 +1,90 @@
+{
+    "versions": {
+        "layer": "4.5",
+        "navigator": "5.3.2"
+    },
+    "domain": "atlas-atlas",
+    "metadata": [
+        {
+            "name": "url",
+            "value": "https://atlas.mitre.org/studies/AML.CS0082"
+        },
+        {
+            "name": "atlas_data_version",
+            "value": "2026.11"
+        }
+    ],
+    "name": "Hardware-Trojan Backdoors in Traffic-Sign Recognition",
+    "description": "Researchers demonstrated a hardware trojan that substituted selected model weights inside an FPGA-based AI accelerator, causing traffic sign images with a visual backdoor trigger to be misclassified. The model artifact and software outside the accelerator remained unchanged, concealing the backdoor from checks limited to those components.[[evil-from-within]]\n\nThe researchers modified the Xilinx Vitis AI accelerator's hardware design and developed a backdoor requiring few weight changes. They loaded replacement values through an FPGA bitstream update. During inference, the malicious logic recognized targeted parameter transfers and substituted the values before computation. The manipulated model then misclassified inputs containing a visual trigger.",
+    "techniques": [
+        {
+            "techniqueID": "AML.T0017.004",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0017",
+            "showSubtechniques": true,
+            "tactic": "resource-development"
+        },
+        {
+            "techniqueID": "AML.T0147.001",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0147",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation"
+        },
+        {
+            "techniqueID": "AML.T0018.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0018",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation"
+        },
+        {
+            "techniqueID": "AML.T0010.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0010",
+            "showSubtechniques": true,
+            "tactic": "initial-access"
+        },
+        {
+            "techniqueID": "AML.T0152",
+            "showSubtechniques": false,
+            "tactic": "execution",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0149",
+            "showSubtechniques": false,
+            "tactic": "persistence",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0043.004",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0043",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation"
+        },
+        {
+            "techniqueID": "AML.T0031",
+            "showSubtechniques": false,
+            "tactic": "impact",
+            "color": "#C8E6C9"
+        }
+    ],
+    "legendItems": [
+        {
+            "label": "Used in case study",
+            "color": "#C8E6C9"
+        }
+    ]
+}
