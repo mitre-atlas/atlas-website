@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "Data Exfiltration via Agent Tools in Copilot Studio",
@@ -39,13 +39,10 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0051.002",
+            "techniqueID": "AML.T0157",
+            "showSubtechniques": false,
+            "tactic": "execution",
             "color": "#C8E6C9"
-        },
-        {
-            "techniqueID": "AML.T0051",
-            "showSubtechniques": true,
-            "tactic": "execution"
         },
         {
             "techniqueID": "AML.T0084.002",

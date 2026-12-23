@@ -7,7 +7,7 @@
     "metadata": [
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "ATLAS Matrix",
@@ -244,7 +244,7 @@
         {
             "techniqueID": "AML.T0015",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -516,10 +516,6 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0051.002",
-            "color": "#C8E6C9"
-        },
-        {
             "techniqueID": "AML.T0052",
             "showSubtechniques": true,
             "tactic": "initial-access",
@@ -560,13 +556,15 @@
         {
             "techniqueID": "AML.T0054",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "defense-impairment",
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0054",
-            "showSubtechniques": true,
-            "tactic": "privilege-escalation",
+            "techniqueID": "AML.T0054.000",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0054.001",
             "color": "#C8E6C9"
         },
         {
@@ -626,7 +624,7 @@
         {
             "techniqueID": "AML.T0067",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -648,7 +646,7 @@
         {
             "techniqueID": "AML.T0068",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -678,7 +676,7 @@
         {
             "techniqueID": "AML.T0071",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -690,13 +688,13 @@
         {
             "techniqueID": "AML.T0073",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
             "techniqueID": "AML.T0074",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -708,7 +706,7 @@
         {
             "techniqueID": "AML.T0076",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "defense-impairment",
             "color": "#C8E6C9"
         },
         {
@@ -752,7 +750,7 @@
         {
             "techniqueID": "AML.T0081",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "defense-impairment",
             "color": "#C8E6C9"
         },
         {
@@ -858,7 +856,7 @@
         {
             "techniqueID": "AML.T0092",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -876,7 +874,7 @@
         {
             "techniqueID": "AML.T0094",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "defense-impairment",
             "color": "#C8E6C9"
         },
         {
@@ -898,7 +896,7 @@
         {
             "techniqueID": "AML.T0097",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -952,7 +950,7 @@
         {
             "techniqueID": "AML.T0107",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -964,7 +962,7 @@
         {
             "techniqueID": "AML.T0109",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -988,7 +986,7 @@
         {
             "techniqueID": "AML.T0111",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1088,7 +1086,7 @@
         {
             "techniqueID": "AML.T0123",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1124,7 +1122,7 @@
         {
             "techniqueID": "AML.T0129",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1154,7 +1152,7 @@
         {
             "techniqueID": "AML.T0134",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1194,7 +1192,7 @@
         {
             "techniqueID": "AML.T0138",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1206,13 +1204,13 @@
         {
             "techniqueID": "AML.T0140",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
             "techniqueID": "AML.T0141",
             "showSubtechniques": true,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
@@ -1333,6 +1331,30 @@
             "techniqueID": "AML.T0153",
             "showSubtechniques": true,
             "tactic": "collection",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0154",
+            "showSubtechniques": true,
+            "tactic": "defense-impairment",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0155",
+            "showSubtechniques": true,
+            "tactic": "defense-impairment",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0156",
+            "showSubtechniques": true,
+            "tactic": "ai-attack-adaptation",
+            "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0157",
+            "showSubtechniques": true,
+            "tactic": "execution",
             "color": "#C8E6C9"
         }
     ],

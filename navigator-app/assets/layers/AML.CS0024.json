@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "Morris II Worm: RAG-Based Attack",
@@ -48,19 +48,19 @@
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0051.002",
+            "techniqueID": "AML.T0157",
+            "showSubtechniques": false,
+            "tactic": "execution",
             "color": "#C8E6C9"
         },
         {
-            "techniqueID": "AML.T0051",
-            "showSubtechniques": true,
-            "tactic": "execution"
+            "techniqueID": "AML.T0054.000",
+            "color": "#C8E6C9"
         },
         {
             "techniqueID": "AML.T0054",
-            "showSubtechniques": false,
-            "tactic": "defense-evasion",
-            "color": "#C8E6C9"
+            "showSubtechniques": true,
+            "tactic": "defense-impairment"
         },
         {
             "techniqueID": "AML.T0061",

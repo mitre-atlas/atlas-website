@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "ProKYC: Deepfake Tool for Account Fraud Attacks",
@@ -65,7 +65,7 @@
         {
             "techniqueID": "AML.T0073",
             "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {

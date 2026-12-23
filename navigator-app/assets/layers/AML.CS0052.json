@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "LLMSmith: RCE Vulnerabilities in LLM-Integrated Applications",
@@ -60,10 +60,13 @@
             "tactic": "execution"
         },
         {
-            "techniqueID": "AML.T0054",
-            "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "techniqueID": "AML.T0054.000",
             "color": "#C8E6C9"
+        },
+        {
+            "techniqueID": "AML.T0054",
+            "showSubtechniques": true,
+            "tactic": "defense-impairment"
         },
         {
             "techniqueID": "AML.T0053",

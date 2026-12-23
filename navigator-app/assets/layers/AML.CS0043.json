@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "Malware Prototype with Embedded Prompt Injection",
@@ -41,13 +41,13 @@
         {
             "techniqueID": "AML.T0015",
             "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
             "techniqueID": "AML.T0097",
             "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {

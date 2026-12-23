@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "Planting Instructions for Delayed Automatic AI Agent Tool Invocation",
@@ -41,7 +41,7 @@
         {
             "techniqueID": "AML.T0094",
             "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "tactic": "defense-impairment",
             "color": "#C8E6C9"
         },
         {

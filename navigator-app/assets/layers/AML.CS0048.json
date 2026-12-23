@@ -11,7 +11,7 @@
         },
         {
             "name": "atlas_data_version",
-            "value": "2026.11"
+            "value": "2026.12"
         }
     ],
     "name": "Exposed ClawdBot Control Interfaces Lead to Credential Access and Execution",
@@ -71,7 +71,7 @@
         {
             "techniqueID": "AML.T0092",
             "showSubtechniques": false,
-            "tactic": "defense-evasion",
+            "tactic": "stealth",
             "color": "#C8E6C9"
         },
         {
