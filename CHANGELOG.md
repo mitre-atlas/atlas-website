@@ -1,5 +1,9 @@
 # ATLAS Website Changelog
 
+## [5.7.0]() (2026-12-23)
+
+- Updated ATLAS data to version [version 2026.12](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md#2026.12-2026-12-23)
+
 ## [5.6.0]() (2026-11-27)
 
 - Added aggregated procedure examples from sub-techniques to parent technique pages
